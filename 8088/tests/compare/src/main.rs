@@ -1,7 +1,7 @@
 //! Runs random instructions here and in the 8086 of Hemulator, and compares everything.
 use emu_core::cpu_8086::{Cpu8086, Memory8086};
 use std::collections::BTreeMap;
-const SIZE: usize = 0x20000;
+const SIZE: usize = 0x30000;           // MEM_SIZE in cpu.h
 #[repr(C)]
 struct C { start: [u16; 8], r: [u16; 8], s: [u16; 4], ip: u16, halted: u16 }
 extern "C" { static mut cpu: C; static mut wrapped: i32; fn cpu_reset(m: *mut u8); fn cpu_run(n: u32);
