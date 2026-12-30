@@ -1,27 +1,27 @@
 # CHIP-8
 
-En CHIP-8-emulator som körs *inuti* [Starling-16](https://hemulator.56k.guru/user/systems/starling-16/), den påhittade 16-bitarskonsolen i [Hemulator](https://github.com/Hexagon/hemulator). Den är skriven i Starling-16 Lua.
+A CHIP-8 emulator that runs *inside* the Starling-16, written in Starling-16 Lua.
 
-## Kör
+## Run it
 
-Öppna `roms/chip8.s16` (i repots rot) i Hemulator, med **Ctrl+O** eller genom att dra in filen i fönstret. Två program följer med:
+Open `roms/chip8.s16` (at the top of the repository) in Hemulator, with **Ctrl+O** or by dropping it on the window. It has two programs:
 
-- **Chicken**: fånga majsen med hönan. Styr med vänster och höger.
-- **Opcode test**: visar `OK`, eller numret på det första testet som misslyckas.
+- **Chicken**: catch the corn with the hen. Move with left and right.
+- **Opcode test**: shows `OK`, or the number of the first test that fails.
 
-| Knapp | Gör |
+| Button | |
 | --- | --- |
-| Start | Tillbaka till menyn |
-| Select | Börja om |
-| L + R | Paus |
+| Start | Back to the menu |
+| Select | Restart |
+| L + R | Pause |
 
-## Lägg till egna spel
+## Add your own games
 
-1. Lägg `.ch8`-filer i `chip8/roms/`.
-2. Kör i mappen `chip8`: `python tools/build.py`. Det behövs bara Python 3.
-3. Öppna den nya `../roms/chip8.s16`.
+1. Put `.ch8` files in `chip8/roms/`.
+2. In the folder `chip8`, run `python tools/build.py`. It only needs Python 3.
+3. Open the new `../roms/chip8.s16`.
 
-Inställningar per spel finns i `roms/games.json`. Alla är frivilliga:
+Settings for each game are in `chip8/roms/games.json`. All are optional:
 
 ```json
 {
@@ -34,34 +34,34 @@ Inställningar per spel finns i `roms/games.json`. Alla är frivilliga:
 }
 ```
 
-- `speed`: instruktioner per bildruta (60 bildrutor i sekunden). 10 är normalt.
-- `vip`: `true` för gamla spel som väntar sig att `8XY6`/`8XYE` läser VY, att `FX55`/`FX65` flyttar I och att `8XY1`–`8XY3` nollställer VF.
-- `keys`: vilken CHIP-8-tangent (0–F) varje knapp är.
+- `speed`: instructions per frame, at 60 frames a second. 10 is normal.
+- `vip`: `true` for old games that expect `8XY6`/`8XYE` to read VY, `FX55`/`FX65` to move I, and `8XY1` to `8XY3` to clear VF.
+- `keys`: the CHIP-8 key (0 to F) of each button.
 
-| Spelare 1 | up | down | left | right | a | b | x | y | l | r |
+| Player 1 | up | down | left | right | a | b | x | y | l | r |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tangent | 5 | 8 | 7 | 9 | 6 | 4 | 1 | 2 | 3 | A |
+| Key | 5 | 8 | 7 | 9 | 6 | 4 | 1 | 2 | 3 | A |
 
-| Spelare 2 | p2up | p2down | p2left | p2right | p2a | p2b |
+| Player 2 | p2up | p2down | p2left | p2right | p2a | p2b |
 | --- | --- | --- | --- | --- | --- | --- |
-| Tangent | C | D | B | E | F | 0 |
+| Key | C | D | B | E | F | 0 |
 
-## Skriv ett eget CHIP-8-spel
+## Write a CHIP-8 game
 
-`roms/chicken.asm` är ett exempel. Gör om det till en ROM med:
+`roms/chicken.asm` is an example. Make a ROM of it with:
 
 ```
 python tools/asm.py roms/chicken.asm roms/chicken.ch8
 ```
 
-## Hur det fungerar
+## How it works
 
-- Starling-16 Lua kan inte läsa filer, så varje ROM blir en **karta** där bild 1–15 är de hexadecimala siffrorna 1–F. `mget` läser tillbaka dem.
-- Språket har inga bitoperationer, så AND, OR och XOR slås upp i en tabell med 256 värden.
-- 2 × 2 CHIP-8-punkter blir en ruta på 8 × 8 punkter. Det finns bara 16 sådana rutor, och bara de som har ändrats ritas om.
+- Programs for the Starling-16 cannot read files, so each ROM becomes a **map** in which the pictures 1 to 15 are the hexadecimal digits 1 to F. `mget` reads them back.
+- The language has no bit operations, so AND, OR and XOR use a table with 256 values.
+- 2 x 2 CHIP-8 dots are one cell of 8 x 8 dots. There are only 16 different cells, and only those that changed are drawn.
 
-## Begränsningar
+## Limitations
 
-- Bara vanlig CHIP-8 (64 × 32), inte SUPER-CHIP eller XO-CHIP.
-- Program som ritar stora sprites hela tiden går långsammare än de ska.
-- `FX0A` reagerar när tangenten trycks ner, inte när den släpps.
+- Only plain CHIP-8 (64 x 32), not SUPER-CHIP or XO-CHIP.
+- Programs that draw large sprites all the time run too slowly.
+- `FX0A` reacts when a key is pressed, not when it is released.

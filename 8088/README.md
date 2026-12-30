@@ -1,36 +1,36 @@
-# 8088-PC
+# 8088 PC
 
-Under arbete: en liten PC som körs inuti Starling-16.
+Work in progress: a small PC that runs inside the Starling-16.
 
-## Läget
+## Status
 
-- [x] 8088-kärna i C (`src/`)
-- [x] Test mot 8086:an i Hemulator (`tests/compare`)
-- [x] Mätning av farten (`benchmark/`)
-- [ ] Översättare från 8088-kod till 68000-kod
-- [ ] Textskärm, BIOS och tangentbord på skärmen
-- [ ] Diskett, och till sist DOS
+- [x] 8088 core in C (`src/`)
+- [x] Test against the 8086 of Hemulator (`tests/compare`)
+- [x] Speed measurement (`benchmark/`)
+- [ ] Translator from 8088 code to 68000 code
+- [ ] Text screen, BIOS and on-screen keyboard
+- [ ] Floppy disk, and finally DOS
 
-## Fart
+## Speed
 
-En testslinga med 7,2 instruktioner per varv, uppmätt i Starling-16:
+A test loop with 7.2 instructions per round, measured in the Starling-16:
 
-| Metod | Instruktioner per sekund |
+| Method | Instructions per second |
 | --- | --- |
-| Tolken i C (`-O3`) | ca 20 000 |
-| Samma slinga översatt till 68000 för hand | ca 517 000 |
+| Interpreter in C (`-O3`) | about 20,000 |
+| The same loop translated to 68000 by hand | about 517,000 |
 
-En riktig 8088 på 4,77 MHz gör uppskattningsvis 300 000–350 000 på samma slinga. Tolken räcker alltså inte, men översatt kod kan nå full fart. Slingan är gynnsam: flaggor, segmentbyten och avbrott gör riktig kod långsammare.
+By our estimate, a real 8088 at 4.77 MHz does 300,000 to 350,000 in this loop. The interpreter is not enough, but translated code can reach full speed. This loop is an easy case: flags, segment changes and interrupts make real code slower.
 
-Planen: ROM:en får en översättare som gör om kod blockvis och sparar den i RAM. Tolken tar det ovanliga och är facit i testerna.
+The plan: a translator in the ROM converts code block by block and keeps it in RAM. The interpreter does what is rare, and is the reference in the tests.
 
-## Bygga och testa
+## Build and test
 
-`tests/compare` behöver Rust, GCC och Hemulator utcheckad bredvid det här repot. Kör `cargo run --release -- 5000` i mappen.
+`tests/compare` needs Rust, GCC and a checkout of Hemulator beside this repository. Run `cargo run --release -- 5000` in that folder.
 
-För 68000 används `m68k-linux-gnu-gcc` och filerna från `starling new`. GCC slår gärna ihop två bytes till ett 16-bitarsord, och det stoppar en 68000 på udda adresser. Därför är `BYTE` i `cpu.c` `volatile`.
+For the 68000, use `m68k-linux-gnu-gcc` and the files in [`c-kit`](../c-kit). GCC joins two bytes into a 16-bit word, which stops a 68000 at odd addresses. That is why `BYTE` in `cpu.c` is `volatile`.
 
-## Kända begränsningar
+## Known limitations
 
-- Ett 16-bitarsord på offset `FFFF` går vidare till nästa segment i stället för att börja om.
-- `TF` (stega en instruktion i taget) görs inte.
+- A 16-bit word at offset `FFFF` goes on into the next segment instead of wrapping around.
+- `TF` (single step) does nothing.

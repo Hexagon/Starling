@@ -1,11 +1,16 @@
-# Dokumentation om Starling-16
+# Starling-16 documentation
 
-Kopierad från [Hexagon/hemulator](https://github.com/Hexagon/hemulator), commit `f2e040a` (30 december 2026). MIT-licens, se [LICENSE](LICENSE). Originalen kan ha ändrats sedan dess.
+**Start here: [Making games](making-games.md)**, an overview with recipes and pitfalls.
 
-- [Konsolen](user/systems/starling-16.md)
-- [Gör ett spel, steg för steg](guides/starling-16-first-game.md)
-- [Språket: Starling-16 Lua](guides/starling-16-lua.md)
-- [Hårdvaran, minneskartan och C](guides/starling-16-machine.md)
-- [Kompilatorn och koden i Hemulator](compiler-and-code.md)
+## From Hemulator
 
-Kretsarna: [68000](references/68000.md), [HuC6270 (bild)](references/huc6270.md), [HuC6280 (ljud)](references/huc6280.md), [EEPROM (sparminne)](references/storage-chips.md)
+- [The console](user/systems/starling-16.md)
+- [Your first game, step by step](guides/starling-16-first-game.md)
+- [The language: Starling-16 Lua](guides/starling-16-lua.md)
+- [Hardware, memory map and C](guides/starling-16-machine.md)
+- [The compiler and the code in Hemulator](compiler-and-code.md)
+- [Source of the library](library): what `spr`, `print`, `music` and the others do
+
+Chips: [68000](references/68000.md), [HuC6270 (video)](references/huc6270.md), [HuC6280 (sound)](references/huc6280.md), [EEPROM (saves)](references/storage-chips.md)
+
+These files, `../examples` and `../c-kit` are from [Hexagon/hemulator](https://github.com/Hexagon/hemulator), commit `3dd9ca9` (30 December 2026), under the MIT license: see [LICENSE](LICENSE). Some links were changed. The originals may be newer.

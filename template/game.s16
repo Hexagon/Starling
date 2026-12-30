@@ -1,0 +1,98 @@
+-- title: My game
+-- A start for a new game: a title screen, a player, something to catch, and a best score.
+
+local PLAYING, TITLE = 1, 2
+local state = TITLE
+local x, y = 120, 100
+local star_x, star_y = 40, 60
+local score, best, left = 0, 0, 0
+
+function init()
+  best = load(0) or 0
+  show_title()
+end
+
+function show_title()
+  state = TITLE
+  cls(1)
+  print("MY GAME", 72, 64, 10, 2)
+  print("Best: " .. best, 96, 104, 6)
+  print("Press Start", 80, 136, 7)
+end
+
+function start()
+  state = PLAYING
+  x, y, score, left = 120, 100, 0, 30 * 60
+  cls(1)
+  show_score()
+end
+
+-- Text stays on the screen. It is only drawn again when it changes.
+function show_score()
+  print("Score " .. score .. " ", 8, 8, 7, 1, 1)
+end
+
+function update()
+  if state == TITLE then
+    if btnp("start") then start() end
+    return
+  end
+
+  if btn("left") then x -= 2 end
+  if btn("right") then x += 2 end
+  if btn("up") then y -= 2 end
+  if btn("down") then y += 2 end
+  x, y = mid(0, x, 240), mid(16, y, 208)
+
+  if hit(x, y, 16, 16, star_x, star_y, 8, 8) then
+    score += 1
+    star_x, star_y = flr(rnd(240)), 24 + flr(rnd(180))
+    sfx("coin")
+    show_score()
+  end
+
+  left -= 1
+  if left == 0 then
+    if score > best then
+      best = score
+      save(0, best)
+    end
+    sfx("die")
+    show_title()
+  end
+end
+
+-- Sprites do not stay, so they are shown in every frame.
+function draw()
+  if state ~= PLAYING then return end
+  spr(1, x, y)
+  spr(2, star_x, star_y)
+end
+
+@sprite 1
+.....cccccc.....
+...cccccccccc...
+..cccccccccccc..
+.cccccccccccccc.
+.ccc77cccc77ccc.
+cccc71cccc71cccc
+cccc71cccc71cccc
+cccccccccccccccc
+cccccccccccccccc
+ccc1cccccccc1ccc
+cccc1cccccc1cccc
+.cccc111111cccc.
+.cccccccccccccc.
+..cccccccccccc..
+...cccccccccc...
+.....cccccc.....
+
+@sprite 2
+...aa...
+...aa...
+aaaaaaaa
+.aaaaaa.
+..aaaa..
+.aaaaaa.
+.aa..aa.
+a......a
