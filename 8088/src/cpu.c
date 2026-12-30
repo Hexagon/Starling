@@ -20,15 +20,30 @@ int wrapped;
 
 #define WORD(p) ((u16)(((const BYTE *)(p))[0] | ((const BYTE *)(p))[1] << 8))
 
-static inline u8 rb(u32 a) { return a < MEM_SIZE ? C->mem[a] : far_read(a & 0xFFFFF); }
-static inline void wb(u32 a, u8 v) { if (a < MEM_SIZE) C->mem[a] = v; else far_write(a & 0xFFFFF, v); }
+#if defined TEST && defined TRANSLATE
+/* The tests keep copies above 64 KB. */
+#define BANK(a) if ((a) >= 0xFFFF) wrapped = 1
+#else
+#define BANK(a)
+#endif
+static inline u8 rb(u32 a) { BANK(a); return a < MEM_SIZE ? C->mem[a] : far_read(a & 0xFFFFF); }
+#ifdef TRANSLATE
+/* The 64 parts of the map repeat, so this is only a first look. */
+#define WRITTEN(a) if (C->map[((u16)(a) + (u16)MEM_LOW) >> 8]) code_written(a)
+#define MEM_LOW (0x1000000u - MEM_SIZE)
+#else
+#define WRITTEN(a)
+#endif
+static inline void wb(u32 a, u8 v) { BANK(a); if (a < MEM_SIZE) { C->mem[a] = v; WRITTEN(a); } else far_write(a & 0xFFFFF, v); }
 static u16 far16(u32 a) { u16 l = rb(a); return l | rb(a + 1) << 8; }
 static inline u16 rw(u32 a) {
+    BANK(a);
     if (a < MEM_SIZE - 1) { const BYTE *p = C->mem + a; return p[0] | p[1] << 8; }
     return far16(a);
 }
 static inline void ww(u32 a, u16 v) {
-    if (a < MEM_SIZE - 1) { BYTE *p = C->mem + a; p[0] = v; p[1] = v >> 8; }
+    BANK(a);
+    if (a < MEM_SIZE - 1) { BYTE *p = C->mem + a; p[0] = v; p[1] = v >> 8; WRITTEN(a); }
     else { wb(a, v); wb(a + 1, v >> 8); }
 }
 
@@ -54,6 +69,9 @@ void cpu_set_flags(u16 f) {
 void cpu_segment(int n, u16 v) {
     C->s[n] = v;
     C->base[n] = (u32)v << 4;
+#ifdef TRANSLATE
+    C->host[n] = (u32)C->mem + C->base[n];
+#endif
     if (n == DS) C->ds = C->base[DS];
     if (n == SS) C->ss = C->base[SS];
 }
@@ -213,7 +231,13 @@ static const u8 *effective(const u8 *pc, u8 m) {
     default: o = r[BX]; break;
     }
     if (m & 0x80) { o += WORD(pc); pc += 2; }
-    else if (m & 0x40) o += (s8)*pc++;
+    else if (m & 0x40) {
+#ifdef TEST
+        s32 sum = o + (s8)*pc;    /* translated code does not start again at 0 here */
+        if (sum < 0 || sum > 0xFFFE) wrapped = 1;
+#endif
+        o += (s8)*pc++;
+    }
     NOTE(o);
     address = seg + o;
     return pc;
@@ -233,13 +257,23 @@ static u8 window[32];
 #define SAVE (C->ip += pc - start)
 #define JUMP goto fetch
 
+/* Return at the next jump that is taken. */
+static u8 to_jump;
+void cpu_run_to_jump(void) {
+    to_jump = 1;
+    cpu_run(1000);
+    to_jump = 0;
+}
+
 void cpu_run(u32 count) {
+    u8 is_first = 1;
     const u8 *pc, *start;
     u8 m;
     u16 v;
     u32 a;
 fetch:
-    if (count == 0 || C->halted) return;
+    if (count == 0 || C->halted || (to_jump && !is_first)) return;
+    is_first = 0;
     a = (C->base[CS] + C->ip) & 0xFFFFF;
     if (a < MEM_SIZE) pc = C->mem + a;
     else {

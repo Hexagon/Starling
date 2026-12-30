@@ -1,14 +1,13 @@
 ---
-title: "Make a Starling-16 game"
-seo_title: "Make Your First Game: Starling-16 in Hemulator"
-description: "Make a game step by step for the Starling-16, a 16-bit console in Hemulator. All you need is Hemulator and a text editor such as Notepad."
-parent: "Guides"
-nav_order: 4
+title: "Your first game"
+description: "Make a game step by step for the Starling-16. All you need is Hemulator and a text editor."
+parent: "Make games"
+nav_order: 2
 ---
 
 # Make a Starling-16 Game
 
-The [Starling-16](../user/systems/starling-16.md) is a 16-bit console that never existed. You can make games for it with Hemulator and a text editor, such as Notepad. This guide makes a small game, step by step.
+The [Starling-16](../console.md) is a 16-bit console that never existed. You can make games for it with Hemulator and a text editor, such as Notepad. This guide makes a small game, step by step.
 
 ## 1. Something That Moves
 

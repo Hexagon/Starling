@@ -1,0 +1,2 @@
+article img { max-width: 100%; height: auto; }
+article img.shot, article p > img { image-rendering: pixelated; }

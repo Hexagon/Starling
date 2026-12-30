@@ -5,7 +5,6 @@
 u8 screen[4096] __attribute__((aligned(4)));
 u32 dirty;
 u8 columns = 40;
-volatile u8 stop;
 u8 idle;
 u16 beep;
 
@@ -486,8 +485,12 @@ int pc_slice(void) {
             cpu_interrupt(9);
         } else if (idle || cpu.halted) return 0;
     } else if (cpu.halted) return 0;
+#ifdef TRANSLATE
+    translate_run((ticks_due & 0x7F) || key_in != key_out);
+#else
     cpu_run(64);
+#endif
     return 1;
 }
 
-void pc_run(void) { while (!stop && pc_slice()) {} }
+void pc_run(void) { while (!cpu.stop && pc_slice()) {} }

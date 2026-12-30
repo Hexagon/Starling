@@ -1,9 +1,7 @@
 ---
-title: "Starling-16"
-seo_title: "Starling-16: a Made-Up 16-bit Console | Hemulator"
-description: "Starling-16 is a made-up 16-bit console in Hemulator, built from real chips, with four built-in games. Write your own games for it in Lua or C."
-parent: "Supported Systems"
-nav_order: 20
+title: "The console"
+description: "Starling-16 is a made-up 16-bit console in Hemulator, built from real chips, with four built-in games."
+nav_order: 2
 ---
 
 # Starling-16
@@ -31,9 +29,9 @@ Choose **File** > **New Machine** > **Other** > **Starling-16** and start it wit
 
 ## Your Own Games
 
-- **[Make a Starling-16 game](../../guides/starling-16-first-game.md)**, step by step
-- **[Starling-16 Lua](../../guides/starling-16-lua.md)**, everything in the language
-- **[Starling-16 hardware and C](../../guides/starling-16-machine.md)**
+- **[Make a Starling-16 game](guides/starling-16-first-game.md)**, step by step
+- **[Starling-16 Lua](guides/starling-16-lua.md)**, everything in the language
+- **[Starling-16 hardware and C](guides/starling-16-machine.md)**
 
 ## Known Limitations
 

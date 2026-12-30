@@ -7,7 +7,6 @@ extern u8 memory[MEM_SIZE];
 extern u8 screen[4096];           /* text at B8000: letter and colors */
 extern u32 dirty;                 /* rows that changed, a bit for each; bit 31: all */
 extern u8 columns;                /* 40 or 80 */
-extern volatile u8 stop;          /* leave cpu_run soon */
 extern u8 idle;                   /* the program waits for a key */
 extern u16 beep;                  /* counter of the timer chip, or 0 */
 
@@ -20,4 +19,5 @@ int cursor_place(void);           /* column + row * 256, or -1 */
 
 /* For the translator: this memory was written. */
 void code_changed(u32 address, u32 size);
+void translate_run(int is_short); /* until cpu.stop, or sooner */
 #endif

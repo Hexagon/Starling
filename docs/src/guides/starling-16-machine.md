@@ -1,9 +1,8 @@
 ---
-title: "Starling-16 hardware and C"
-seo_title: "Starling-16 Hardware, Memory Map and C Programming"
-description: "The hardware of the Starling-16: a 68000 with two HuC6270 video chips. Memory map, ROM format, and how to write games for it in C."
-parent: "Guides"
-nav_order: 6
+title: "Hardware and C"
+description: "The hardware of the Starling-16, its memory map, and games in C."
+parent: "Make games"
+nav_order: 4
 ---
 
 # The Starling-16 Inside

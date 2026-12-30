@@ -13,7 +13,6 @@
 #define PAD (*(volatile u16 *)0x800080)
 
 extern const u8 disk[], disk_end[];
-u8 memory[MEM_SIZE] __attribute__((section(".guest")));
 volatile u16 fields;
 
 enum { R = 0x10, L = 0x20, X = 0x40, A = 0x80, RIGHT = 0x100, LEFT = 0x200, DOWN = 0x400, UP = 0x800,
@@ -166,7 +165,7 @@ static void draw_board(void) {
         for (int i = 0; i < 128; i++) VDC_DATA = v;
     }
     if (is_pad) {
-        static const char text[] = "Arrows, A: space, B: Esc, X: Enter Y: Y  L: N  R: Ctrl  SELECT: keyboard";
+        static const char text[] = "Arrows  A: space  B: Esc  X: Enter Y: Y  L: N  R: Ctrl  SELECT: back";
         int x = 0, y = 26;
         for (const char *t = text; *t; t++) {
             cell(left + x + 1, y, *t, 0x1E);
@@ -286,17 +285,24 @@ static void sound(void) {
     PSG(4) = beep ? 0x9B : 0;
 }
 
+#ifdef SELFTEST
+#include "../tests/translator.c"
+#endif
+
 void main(void) {
     u16 done = 0;
     start_video();
+#ifdef SELFTEST
+    selftest();
+#endif
     start_sound();
     pc_start(disk, disk_end - disk);
     __asm__ volatile("move.w #0x2000, %%sr" ::: "cc");
     for (;;) {
         pc_run();
-        if (!stop) __asm__ volatile("stop #0x2000" ::: "cc");
-        if (!stop) continue;
-        stop = 0;
+        if (!cpu.stop) __asm__ volatile("stop #0x2000" ::: "cc");
+        if (!cpu.stop) continue;
+        cpu.stop = 0;
         if (columns != shown_columns) { width(); board_dirty = 1; }
         int cursor = cursor_place();
         if (columns == 80 && cursor >= 0) {

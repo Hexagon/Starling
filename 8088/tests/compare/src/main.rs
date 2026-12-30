@@ -3,7 +3,7 @@ use emu_core::cpu_8086::{Cpu8086, Memory8086};
 use std::collections::BTreeMap;
 const SIZE: usize = 0x20000;
 #[repr(C)]
-struct C { r: [u16; 8], s: [u16; 4], ip: u16, halted: u16, rest: [u16; 7] }
+struct C { start: [u16; 8], r: [u16; 8], s: [u16; 4], ip: u16, halted: u16 }
 extern "C" { static mut cpu: C; static mut wrapped: i32; fn cpu_reset(m: *mut u8); fn cpu_run(n: u32);
     fn cpu_segment(n: i32, v: u16); fn cpu_flags() -> u16; fn cpu_set_flags(f: u16); }
 #[no_mangle] extern "C" fn port_in(p: u16) -> u8 { p as u8 ^ 0x5A }

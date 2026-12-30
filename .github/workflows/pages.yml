@@ -1,0 +1,49 @@
+name: Deploy documentation with GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "roms/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # ombryt dates the pages from git
+      - uses: actions/configure-pages@v6
+      - uses: Hexagon/ombryt@v0
+        with:
+          version: "0.9.0"
+      - name: Put the programs on the site
+        run: cp -r roms docs/src/roms
+      - name: Build site
+        run: ombryt -C docs build --strict
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./docs/_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

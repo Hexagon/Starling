@@ -1,10 +1,16 @@
+---
+title: "Making games"
+description: "An overview of making games for the Starling-16, with tested recipes and common pitfalls."
+parent: "Make games"
+nav_order: 1
+---
 # Making games for the Starling-16
 
-A short overview with recipes and the pitfalls we ran into. The full references are the [language](guides/starling-16-lua.md) and the [hardware](guides/starling-16-machine.md). New to this? Do the [step-by-step guide](guides/starling-16-first-game.md) first.
+A short overview with recipes and the pitfalls we ran into. The full references are the [language](starling-16-lua.md) and the [hardware](starling-16-machine.md). New to this? Do the [step-by-step guide](starling-16-first-game.md) first.
 
 ## Quick start
 
-1. Copy [`template/game.s16`](../template/game.s16) and give it a name.
+1. Copy [`template/game.s16`](https://github.com/Oliodh/Starling/blob/main/template/game.s16) and give it a name.
 2. Open it in Hemulator with Ctrl+O, or drop it on the window.
 3. Change something, save, and open it again. Mistakes are shown on the screen with their line.
 
@@ -216,7 +222,7 @@ G4 B4 D5 B4 C5 - - .
 ## Pitfalls
 
 - **A changing number needs a background color**: `print(score, 8, 8, 7, 1, 1)`. Otherwise the old digits stay visible.
-- **There are no bit operations** for games. Use `// 2`, `* 2` and `% 2`: powers of two are fast. For AND, OR and XOR, make a table, as in [`chip8/src/emulator.s16`](../chip8/src/emulator.s16).
+- **There are no bit operations** for games. Use `// 2`, `* 2` and `% 2`: powers of two are fast. For AND, OR and XOR, make a table, as in [`chip8/src/emulator.s16`](https://github.com/Oliodh/Starling/blob/main/chip8/src/emulator.s16).
 - **`frame()` counts updates**, not frames of the screen. If a game is too slow, it does not show that.
 - **A program cannot read files.** Data can be put in a `@map` and read with `mget`. That is how the CHIP-8 games are stored.
 - **A variable keeps its type.** A number cannot become a text later.
@@ -230,13 +236,13 @@ G4 B4 D5 B4 C5 - - .
 - Copy global variables to `local` ones before long loops.
 - Multiply by `0.1` instead of dividing by 10.
 - Do not use `rectfill` on large parts of the screen in every frame.
-- If Lua is not enough, use C, or 68000 assembly. See [`c-kit`](../c-kit).
+- If Lua is not enough, use C, or 68000 assembly. See [`c-kit`](https://github.com/Oliodh/Starling/blob/main/c-kit).
 
-The [language reference](guides/starling-16-lua.md#if-a-game-is-slow) has the clocks of the common operations.
+The [language reference](starling-16-lua.md#if-a-game-is-slow) has the clocks of the common operations.
 
 ## Games in C
 
-[`c-kit`](../c-kit) is a complete small project. You need `make`, GCC for the 68000 and the program `starling`:
+[`c-kit`](https://github.com/Oliodh/Starling/blob/main/c-kit) is a complete small project. You need `make`, GCC for the 68000 and the program `starling`:
 
 ```
 cd c-kit
@@ -251,10 +257,10 @@ Rename `game.rom` to `game.s16` and open it in Hemulator.
 
 | File | What to look at |
 | --- | --- |
-| [`examples/hello.s16`](../examples/hello.s16) | The smallest game |
-| [`examples/stars.s16`](../examples/stars.s16) | Points, time and music |
-| [`examples/built-in/bricks.s16`](../examples/built-in/bricks.s16) | A short complete game |
-| [`examples/built-in/blaster.s16`](../examples/built-in/blaster.s16) | A shooter |
-| [`examples/built-in/jump.s16`](../examples/built-in/jump.s16) | A platform game |
-| [`examples/built-in/torque.s16`](../examples/built-in/torque.s16) | A motorcycle game with scrolling levels |
-| [`library/`](library) | How `spr`, `print` and the others work inside |
+| [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
+| [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
+| [`examples/built-in/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16) | A short complete game |
+| [`examples/built-in/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16) | A shooter |
+| [`examples/built-in/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16) | A platform game |
+| [`examples/built-in/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/torque.s16) | A motorcycle game with scrolling levels |
+| [`library/`](https://github.com/Oliodh/Starling/blob/main/docs/library) | How `spr`, `print` and the others work inside |

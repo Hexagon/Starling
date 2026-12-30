@@ -1,0 +1,13 @@
+[site]
+url = "https://oliodh.github.io/Starling"
+title = "Starling"
+description = "Games, emulators and documentation for the Starling-16, a made-up 16-bit console."
+author = { name = "Oliodh", url = "https://github.com/Oliodh" }
+
+[build]
+theme = "docs"
+strict_links = true
+repo_url = "https://github.com/Oliodh/Starling/blob/main"
+
+[metas]
+image = "/img/games.png"

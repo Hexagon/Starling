@@ -10,7 +10,7 @@ static u8 image[1 << 22];
 #endif
 void code_changed(u32 a, u32 n) { (void)a; (void)n; }
 static long frames;
-static void frame(void) { pc_frame(); frames++; for (int i = 0; i < SPEED / 64 && !stop; i++) { pc_slice(); } }
+static void frame(void) { pc_frame(); frames++; for (int i = 0; i < SPEED / 64 && !cpu.stop; i++) { pc_slice(); } }
 static void show(void) {
     static const char *odd = "";
     (void)odd;

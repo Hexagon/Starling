@@ -1,0 +1,11 @@
+favicon: /img/icon.png
+hide_title: true # every page starts with its own heading
+
+top_links:
+  - title: Programs
+    url: /programs/
+  - title: GitHub
+    url: https://github.com/Oliodh/Starling
+nav_links:
+  - title: Hemulator
+    url: https://hemulator.56k.guru

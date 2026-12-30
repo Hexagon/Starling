@@ -1,8 +1,8 @@
 ---
-title: "WD2793, 93C and 24C EEPROM"
-seo_title: "WD2793, 93C and 24C EEPROM Emulation: Commands and Status"
-description: "How Hemulator emulates the WD2793 floppy controller of the MSX and serial EEPROMs of the 93C and 24C families: commands, timing, gaps and Rust use."
-parent: "CPU & Hardware References"
+title: "EEPROM saves"
+description: "EEPROM saves of the Starling-16, as Hemulator emulates it."
+parent: "Hardware references"
+nav_order: 4
 ---
 
 # WD2793, 93C and 24C EEPROM in Hemulator

@@ -1,14 +1,13 @@
 ---
-title: "Starling-16 Lua"
-seo_title: "Starling-16 Lua Reference: All Functions and Examples"
-description: "The language of Starling-16 games: variables, tables, pictures, maps, buttons, sounds, music and saves, with an example for each part."
-parent: "Guides"
-nav_order: 5
+title: "Language reference"
+description: "The language of Starling-16 games: all functions, with examples."
+parent: "Make games"
+nav_order: 3
 ---
 
 # Starling-16 Lua
 
-Games for the [Starling-16](../user/systems/starling-16.md) are written in a small part of [Lua](https://www.lua.org). Hemulator makes code for the console's processor of them. If you have not made a game before, start with [the first game](starling-16-first-game.md).
+Games for the [Starling-16](../console.md) are written in a small part of [Lua](https://www.lua.org). Hemulator makes code for the console's processor of them. If you have not made a game before, start with [the first game](starling-16-first-game.md).
 
 ## A Game
 

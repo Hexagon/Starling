@@ -1,6 +1,6 @@
 | The beginning of the ROM: vectors, and what C cannot do itself
     .section .vectors, "a"
-    .long   0x1000000 - 4
+    .long   stack_end
     .long   start
     .rept   24
     .long   fault
@@ -40,7 +40,7 @@ ignore:
 vblank:
     tst.w   0x800000
     addq.w  #1, fields
-    st      stop
+    st      cpu + 4
     rte
 
 | Something is wrong with the emulator: red screen

@@ -1,36 +1,15 @@
-# 8088 PC
+# PC with an 8088
 
-Work in progress: a small PC that runs inside the Starling-16.
+A PC for the Starling-16 that runs MS-DOS 2.0. [How to use it, what works and how it is made](../docs/src/programs/8088-pc.md)
 
-## Status
-
-- [x] 8088 core in C (`src/`)
-- [x] Test against the 8086 of Hemulator (`tests/compare`)
-- [x] Speed measurement (`benchmark/`)
-- [ ] Translator from 8088 code to 68000 code
-- [ ] Text screen, BIOS and on-screen keyboard
-- [ ] Floppy disk, and finally DOS
-
-## Speed
-
-A test loop with 7.2 instructions per round, measured in the Starling-16:
-
-| Method | Instructions per second |
+| Folder | |
 | --- | --- |
-| Interpreter in C (`-O3`) | about 20,000 |
-| The same loop translated to 68000 by hand | about 517,000 |
+| `src/` | 8088 interpreter, translator, and the PC with its BIOS |
+| `console/` | Screen, keyboard for the pad, sound, and the start of the ROM |
+| `bios/` | What programs see of the BIOS |
+| `dos/` | Boot sector, `IO.SYS`, and files of MS-DOS 2.0 from Microsoft (MIT license) |
+| `programs/` | What else is on the disk |
+| `tools/` | Makes the disk |
+| `tests/` | See the page above |
 
-By our estimate, a real 8088 at 4.77 MHz does 300,000 to 350,000 in this loop. The interpreter is not enough, but translated code can reach full speed. This loop is an easy case: flags, segment changes and interrupts make real code slower.
-
-The plan: a translator in the ROM converts code block by block and keeps it in RAM. The interpreter does what is rare, and is the reference in the tests.
-
-## Build and test
-
-`tests/compare` needs Rust, GCC and a checkout of Hemulator beside this repository. Run `cargo run --release -- 5000` in that folder.
-
-For the 68000, use `m68k-linux-gnu-gcc` and the files in [`c-kit`](../c-kit). GCC joins two bytes into a 16-bit word, which stops a 68000 at odd addresses. That is why `BYTE` in `cpu.c` is `volatile`.
-
-## Known limitations
-
-- A 16-bit word at offset `FFFF` goes on into the next segment instead of wrapping around.
-- `TF` (single step) does nothing.
+`make` builds `../roms/pc8088.s16`. It needs `m68k-linux-gnu-gcc`, `nasm` and Python 3.
