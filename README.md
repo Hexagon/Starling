@@ -4,7 +4,7 @@ Games, programs and documentation for the [Starling-16](docs/src/console.md), th
 
 ![MS-DOS 2.0 on the Starling-16](docs/src/img/pc-dos.png)
 
-**Documentation: [oliodh.github.io/Starling](https://oliodh.github.io/Starling/)**
+**Documentation: [starling.56k.guru](https://starling.56k.guru)**
 
 **Want to make a game?** Copy [`template/game.s16`](template/game.s16) and read [Making games](docs/src/guides/making-games.md).
 

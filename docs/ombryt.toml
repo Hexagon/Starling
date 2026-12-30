@@ -1,5 +1,5 @@
 [site]
-url = "https://oliodh.github.io/Starling"
+url = "https://starling.56k.guru"
 title = "Starling"
 description = "Games, emulators and documentation for the Starling-16, a made-up 16-bit console."
 author = { name = "Oliodh", url = "https://github.com/Oliodh" }
