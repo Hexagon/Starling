@@ -1,0 +1,430 @@
+-- title: CHIP-8
+-- A CHIP-8 emulator for the Starling-16. tools/build.py adds the games below.
+
+local TOP = 32             -- line of the screen where the picture begins
+local mem, v, stack = {}, {}, {}
+local pc, ix, sp, dt, st = 0, 0, 0, 0, 0
+local px = {}              -- the 64 x 32 dots, 0 or 1
+local cell, shown = {}, {} -- 2 x 2 dots are one cell of the console: which are set
+local mark, dirty, dirty_count = {}, {}, 0
+local both = {}            -- a and b for two numbers from 0 to 15
+local held, before = {}, {}
+local waiting = 0          -- register + 1 while FX0A waits for a key
+local halted, playing_game, paused = false, false, false
+local choice = 1
+local speed, vip = 10, false
+local keys = {}
+
+local font = {
+  0xF0,0x90,0x90,0x90,0xF0, 0x20,0x60,0x20,0x20,0x70, 0xF0,0x10,0xF0,0x80,0xF0,
+  0xF0,0x10,0xF0,0x10,0xF0, 0x90,0x90,0xF0,0x10,0x10, 0xF0,0x80,0xF0,0x10,0xF0,
+  0xF0,0x80,0xF0,0x90,0xF0, 0xF0,0x10,0x20,0x40,0x40, 0xF0,0x90,0xF0,0x90,0xF0,
+  0xF0,0x90,0xF0,0x10,0xF0, 0xF0,0x90,0xF0,0x90,0x90, 0xE0,0x90,0xE0,0x90,0xE0,
+  0xF0,0x80,0x80,0x80,0xF0, 0xE0,0x90,0x90,0x90,0xE0, 0xF0,0x80,0xF0,0x80,0xF0,
+  0xF0,0x80,0xF0,0x80,0x80}
+
+function init()
+  for i = 1, 4096 do add(mem, 0) end
+  for i = 1, 2048 do add(px, 0) end
+  for i = 1, 512 do
+    add(cell, 0) add(shown, 0) add(mark, 0) add(dirty, 0)
+  end
+  for i = 1, 16 do
+    add(v, 0) add(stack, 0) add(held, 0) add(before, 0)
+  end
+  for a = 0, 15 do
+    for b = 0, 15 do
+      local sum, bit, p, q = 0, 1, a, b
+      for n = 1, 4 do
+        if p % 2 == 1 and q % 2 == 1 then sum += bit end
+        p, q, bit = p // 2, q // 2, bit * 2
+      end
+      add(both, sum)
+    end
+  end
+  menu()
+end
+
+-- Menu ---------------------------------------------------------------------
+
+function menu()
+  stop()
+  playing_game = false
+  cls(1)
+  print("CHIP-8", 80, 16, 10, 2)
+  print("for the Starling-16", 48, 40, 13)
+  print("A: play", 48, 200, 6)
+  show_menu()
+end
+
+function show_menu()
+  local first = (choice - 1) // 14 * 14
+  rectfill(16, 64, 240, 120, 0)
+  for i = 1, 14 do
+    if first + i <= #titles then
+      local color, sign = 6, " "
+      if first + i == choice then color, sign = 7, ">" end
+      print(sign .. " " .. titles[first + i], 32, 56 + i * 8, color)
+    end
+  end
+end
+
+function update_menu()
+  local old = choice
+  if btnp("up") then choice -= 1 end
+  if btnp("down") then choice += 1 end
+  if choice < 1 then choice = #titles end
+  if choice > #titles then choice = 1 end
+  if choice ~= old then
+    sfx("blip")
+    show_menu()
+  end
+  if btnp("a") or btnp("start") then start_game() end
+end
+
+-- The game -----------------------------------------------------------------
+
+function start_game()
+  stop()
+  cls(1)
+  print(titles[choice], 0, 8, 10)
+  rectfill(0, TOP - 2, 256, 1, 13)
+  rectfill(0, TOP + 129, 256, 1, 13)
+  print("START menu   SELECT restart", 0, 208, 6)
+  print("L+R pause", 0, 192, 6)
+  for i = 1, 2048 do px[i] = 0 end
+  for i = 1, 512 do cell[i] = 0 shown[i] = 0 mark[i] = 0 end
+  dirty_count = 0
+  for i = 1, 4096 do mem[i] = 0 end
+  for i = 1, 80 do mem[i] = font[i] end
+  -- The numbers of the pictures in the map are the hexadecimal digits of the game.
+  local size = choose_game(choice)
+  for i = 0, size - 1 do
+    local column, row = i % 64 * 2, i // 64
+    mem[0x201 + i] = mget(column, row) * 16 + mget(column + 1, row)
+  end
+  for i = 1, 16 do v[i] = 0 held[i] = 0 before[i] = 0 end
+  pc, ix, sp, dt, st, waiting = 0x200, 0, 0, 0, 0, 0
+  halted, paused, playing_game = false, false, true
+end
+
+function press(n)
+  held[keys[n] + 1] = 1
+end
+
+function read_keys()
+  for i = 1, 16 do before[i] = held[i] held[i] = 0 end
+  if btn("up") then press(1) end
+  if btn("down") then press(2) end
+  if btn("left") then press(3) end
+  if btn("right") then press(4) end
+  if btn("a") then press(5) end
+  if btn("b") then press(6) end
+  if btn("x") then press(7) end
+  if btn("y") then press(8) end
+  if btn("l") then press(9) end
+  if btn("r") then press(10) end
+  if btn("up", 2) then press(11) end
+  if btn("down", 2) then press(12) end
+  if btn("left", 2) then press(13) end
+  if btn("right", 2) then press(14) end
+  if btn("a", 2) then press(15) end
+  if btn("b", 2) then press(16) end
+end
+
+function update()
+  if not playing_game then
+    update_menu()
+    return
+  end
+  if btnp("start") then menu() return end
+  if btnp("select") then start_game() return end
+  if btn("l") and btn("r") and (btnp("l") or btnp("r")) then
+    paused = not paused
+    stop()
+    if paused then print("PAUSED", 200, 192, 8) else rectfill(200, 192, 48, 8, 0) end
+  end
+  if halted or paused then return end
+  read_keys()
+  if waiting > 0 then
+    for i = 1, 16 do
+      if waiting > 0 and held[i] == 1 and before[i] == 0 then
+        v[waiting] = i - 1
+        waiting = 0
+      end
+    end
+  end
+  if waiting == 0 then run(speed) end
+  if dt > 0 then dt -= 1 end
+  if st > 0 then st -= 1 end
+  flush()
+end
+
+function halt(text, a, b)
+  halted = true
+  stop()
+  print(text .. " " .. hex(a) .. hex(b) .. " at " .. hex((pc - 2) % 4096 // 256) .. hex((pc - 2) % 256), 0, 176, 8)
+end
+
+function hex(n)
+  local digits = "0123456789ABCDEF"
+  return sub(digits, n // 16 + 1, n // 16 + 1) .. sub(digits, n % 16 + 1, n % 16 + 1)
+end
+
+-- Picture ------------------------------------------------------------------
+
+function clear_dots()
+  for c = 1, 512 do
+    if cell[c] ~= 0 then
+      cell[c] = 0
+      local k = (c - 1) // 32 * 128 + (c - 1) % 32 * 2 + 1
+      px[k] = 0 px[k + 1] = 0 px[k + 64] = 0 px[k + 65] = 0
+      if mark[c] == 0 then
+        mark[c] = 1
+        dirty_count += 1
+        dirty[dirty_count] = c
+      end
+    end
+  end
+end
+
+-- Turn the dots of a sprite around. Gives 1 if one of them went out.
+function sprite(x, y, height)
+  local dots, cells, marks = px, cell, mark
+  local hits = 0
+  x, y = x % 64, y % 32
+  for row = 0, height - 1 do
+    if y < 32 then
+      local bits = mem[(ix + row) % 4096 + 1]
+      local at, line, weight = x, y // 2 * 32 + 1, 1
+      local k = y * 64 + 1
+      if y % 2 == 1 then weight = 4 end
+      while bits > 0 and at < 64 do
+        if bits >= 128 then
+          local c, w = line + at // 2, weight
+          if at % 2 == 1 then w = w * 2 end
+          if dots[k + at] == 1 then
+            dots[k + at] = 0
+            cells[c] -= w
+            hits = 1
+          else
+            dots[k + at] = 1
+            cells[c] += w
+          end
+          if marks[c] == 0 then
+            marks[c] = 1
+            dirty_count += 1
+            dirty[dirty_count] = c
+          end
+        end
+        bits = bits * 2 % 256
+        at += 1
+      end
+    end
+    y += 1
+  end
+  return hits
+end
+
+-- Show the cells that are not the same as in the last frame.
+function flush()
+  for i = 1, dirty_count do
+    local c = dirty[i]
+    mark[c] = 0
+    local now = cell[c]
+    if now ~= shown[c] then
+      shown[c] = now
+      show_cell(now, (c - 1) % 32 * 8, (c - 1) // 32 * 8 + TOP)
+    end
+  end
+  dirty_count = 0
+end
+
+function show_cell(n, x, y)
+  if n < 8 then
+    if n < 4 then
+      if n == 0 then image("c0", x, y) elseif n == 1 then image("c1", x, y)
+      elseif n == 2 then image("c2", x, y) else image("c3", x, y) end
+    else
+      if n == 4 then image("c4", x, y) elseif n == 5 then image("c5", x, y)
+      elseif n == 6 then image("c6", x, y) else image("c7", x, y) end
+    end
+  elseif n < 12 then
+    if n == 8 then image("c8", x, y) elseif n == 9 then image("c9", x, y)
+    elseif n == 10 then image("c10", x, y) else image("c11", x, y) end
+  else
+    if n == 12 then image("c12", x, y) elseif n == 13 then image("c13", x, y)
+    elseif n == 14 then image("c14", x, y) else image("c15", x, y) end
+  end
+end
+
+-- Processor ----------------------------------------------------------------
+
+function and8(a, b)
+  return both[a // 16 * 16 + b // 16 + 1] * 16 + both[a % 16 * 16 + b % 16 + 1]
+end
+
+function run(count)
+  local m, r, p = mem, v, pc
+  while count > 0 do
+    count -= 1
+    local a, b = m[p + 1], m[(p + 1) % 4096 + 1]
+    p = (p + 2) % 4096
+    local op, x = a // 16, a % 16 + 1
+    if op < 8 then
+      if op < 4 then
+        if op == 3 then
+          if r[x] == b then p = (p + 2) % 4096 end
+        elseif op == 1 then
+          local to = (x - 1) * 256 + b
+          -- A jump to itself is the end of a program.
+          if to == (p - 2) % 4096 then count = 0 end
+          p = to
+        elseif op == 2 then
+          if sp == 16 then
+            pc = p
+            halt("Stack is full", a, b)
+            return
+          end
+          sp += 1
+          stack[sp] = p
+          p = (x - 1) * 256 + b
+        elseif a == 0 and b == 0xEE then
+          if sp == 0 then
+            pc = p
+            halt("Stack is empty", a, b)
+            return
+          end
+          p = stack[sp]
+          sp -= 1
+        elseif a == 0 and b == 0xE0 then
+          clear_dots()
+          count -= 4
+        else
+          pc = p
+          halt("Unknown", a, b)
+          return
+        end
+      elseif op == 6 then
+        r[x] = b
+      elseif op == 7 then
+        r[x] = (r[x] + b) % 256
+      elseif op == 4 then
+        if r[x] ~= b then p = (p + 2) % 4096 end
+      elseif b % 16 == 0 then
+        if r[x] == r[b // 16 + 1] then p = (p + 2) % 4096 end
+      else
+        pc = p
+        halt("Unknown", a, b)
+        return
+      end
+    elseif op < 12 then
+      if op == 10 then
+        ix = (x - 1) * 256 + b
+      elseif op == 8 then
+        if not math(x, b // 16 + 1, b % 16) then
+          pc = p
+          halt("Unknown", a, b)
+          return
+        end
+      elseif op == 9 and b % 16 == 0 then
+        if r[x] ~= r[b // 16 + 1] then p = (p + 2) % 4096 end
+      elseif op == 11 then
+        p = ((x - 1) * 256 + b + r[1]) % 4096
+      else
+        pc = p
+        halt("Unknown", a, b)
+        return
+      end
+    elseif op == 13 then
+      r[16] = sprite(r[x], r[b // 16 + 1], b % 16)
+      count -= 2
+    elseif op == 12 then
+      r[x] = and8(flr(rnd(256)), b)
+    elseif op == 14 then
+      local is_held = held[r[x] % 16 + 1] == 1
+      if b == 0x9E then
+        if is_held then p = (p + 2) % 4096 end
+      elseif b == 0xA1 then
+        if not is_held then p = (p + 2) % 4096 end
+      else
+        pc = p
+        halt("Unknown", a, b)
+        return
+      end
+    else
+      if not other(x, b) then
+        pc = p
+        halt("Unknown", a, b)
+        return
+      end
+      if waiting > 0 then count = 0 end
+    end
+  end
+  pc = p
+end
+
+-- 8XYN. The flag is written last, since x can be F.
+function math(x, y, n)
+  local p, q, flag = v[x], v[y], 0
+  if n == 0 then
+    v[x] = q
+  elseif n < 4 then
+    local a = and8(p, q)
+    if n == 1 then v[x] = p + q - a
+    elseif n == 2 then v[x] = a
+    else v[x] = p + q - a * 2 end
+    if vip then v[16] = 0 end
+  elseif n == 4 then
+    p += q
+    if p > 255 then flag = 1 end
+    v[x] = p % 256
+    v[16] = flag
+  elseif n == 5 then
+    if p >= q then flag = 1 end
+    v[x] = (p - q) % 256
+    v[16] = flag
+  elseif n == 7 then
+    if q >= p then flag = 1 end
+    v[x] = (q - p) % 256
+    v[16] = flag
+  elseif n == 6 then
+    if vip then p = q end
+    v[x] = p // 2
+    v[16] = p % 2
+  elseif n == 14 then
+    if vip then p = q end
+    v[x] = p * 2 % 256
+    v[16] = p // 128
+  else
+    return false
+  end
+  return true
+end
+
+-- FXNN
+function other(x, b)
+  if b == 0x07 then v[x] = dt
+  elseif b == 0x15 then dt = v[x]
+  elseif b == 0x1E then ix = (ix + v[x]) % 4096
+  elseif b == 0x29 then ix = v[x] % 16 * 5
+  elseif b == 0x0A then waiting = x
+  elseif b == 0x18 then
+    st = v[x]
+    if st > 0 then tone(3, 440, st, "square", 0.3) else stop(3) end
+  elseif b == 0x33 then
+    local n = v[x]
+    mem[ix + 1] = n // 100
+    mem[(ix + 1) % 4096 + 1] = n // 10 % 10
+    mem[(ix + 2) % 4096 + 1] = n % 10
+  elseif b == 0x55 then
+    for i = 0, x - 1 do mem[(ix + i) % 4096 + 1] = v[i + 1] end
+    if vip then ix = (ix + x) % 4096 end
+  elseif b == 0x65 then
+    for i = 0, x - 1 do v[i + 1] = mem[(ix + i) % 4096 + 1] end
+    if vip then ix = (ix + x) % 4096 end
+  else
+    return false
+  end
+  return true
+end
