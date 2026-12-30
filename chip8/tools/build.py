@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts CHIP-8 games and the emulator into one file for the Starling-16.
 
-  python tools/build.py                 all of roms/*.ch8 -> chip8.s16
+  python tools/build.py                 all of roms/*.ch8 -> ../roms/chip8.s16
   python tools/build.py A.ch8 B.ch8     only these
 """
 import json
@@ -74,5 +74,5 @@ if __name__ == "__main__":
     games = [Path(name) for name in sys.argv[1:]] or sorted((ROOT / "roms").glob("*.ch8"))
     if not games:
         sys.exit("there are no games in roms/")
-    (ROOT / "chip8.s16").write_text(build(games), encoding="utf-8", newline="\n")
+    (ROOT.parent / "roms/chip8.s16").write_text(build(games), encoding="utf-8", newline="\n")
     print(f"chip8.s16 with {len(games)} game(s)")

@@ -1,2 +1,4 @@
 __pycache__/
 *.rom
+target/
+Cargo.lock
