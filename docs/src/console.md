@@ -16,7 +16,7 @@ A 16-bit console that never existed, made up for Hemulator from real chips of it
 
 ## Built-in Games
 
-Choose **File** > **New Machine** > **Other** > **Starling-16** and start it without a cartridge. Its menu has *Star Blaster*, *Brick Bounce*, *Pip's Big Jump* and *Night Torque*, a motorcycle game with three scrolling levels. Start and Select together go back to the menu.
+Choose **File** > **New Machine** > **Other** > **Starling-16** and start it without a cartridge. Its menu has four [games](games/index.md): *Star Blaster*, *Brick Bounce*, *Pip's Big Jump* and *Night Torque*, a motorcycle game with three scrolling levels. Start and Select together go back to the menu.
 
 ## The Console
 

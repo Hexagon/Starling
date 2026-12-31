@@ -12,7 +12,7 @@ Games, programs and documentation for the [Starling-16](docs/src/console.md), th
 | --- | --- |
 | [`roms/`](roms) | Finished programs, ready to open in Hemulator |
 | [`template/`](template) | A start for your own game |
-| [`examples/`](examples) | Example games, and the source of the built-in ones |
+| [`examples/`](examples) | Example games, and the [four games](docs/src/games/index.md) that are built into the console |
 | [`docs/`](docs) | Guides, language reference and hardware specifications |
 | [`c-kit/`](c-kit) | A project for games in C |
 | [`chip8/`](chip8) | A CHIP-8 emulator, ready to play |

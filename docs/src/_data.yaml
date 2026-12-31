@@ -2,6 +2,8 @@ favicon: /img/icon.png
 hide_title: true # every page starts with its own heading
 
 top_links:
+  - title: Games
+    url: /games/
   - title: Programs
     url: /programs/
   - title: GitHub
