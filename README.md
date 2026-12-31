@@ -6,13 +6,13 @@ Games, programs and documentation for the [Starling-16](docs/src/console.md), th
 
 **Documentation: [starling.56k.guru](https://starling.56k.guru)**
 
-**Want to make a game?** Copy [`template/game.s16`](template/game.s16) and read [Making games](docs/src/guides/making-games.md).
+**Want to make a game?** Copy [`template/game.s16`](template/game.s16) and read [Make games](docs/src/make/index.md).
 
 | Folder | What |
 | --- | --- |
 | [`roms/`](roms) | Finished programs, ready to open in Hemulator |
 | [`template/`](template) | A start for your own game |
-| [`examples/`](examples) | Example games, and the [four games](docs/src/games/index.md) that are built into the console |
+| [`examples/`](examples) | Example games, and the [four games](docs/src/use/games/index.md) that are built into the console |
 | [`docs/`](docs) | Guides, language reference and hardware specifications |
 | [`c-kit/`](c-kit) | A project for games in C |
 | [`chip8/`](chip8) | A CHIP-8 emulator, ready to play |

@@ -1,9 +1,18 @@
 # Documentation
 
-The pages are in [`src`](src), and the site is made of them by [ombryt](https://ombryt.56k.guru), as that of Hemulator. Start with [Making games](src/guides/making-games.md).
+The pages are in [`src`](src), and the site is made of them by [ombryt](https://ombryt.56k.guru), as that of Hemulator. Its parts:
+
+| | |
+| --- | --- |
+| [`console.md`](src/console.md) | What the console is |
+| [`use`](src/use) | How to use it in Hemulator, with `games` and `programs` |
+| [`make`](src/make) | How to make games: guide, recipes, language, C, compiler |
+| [`hardware`](src/hardware) | Chips and memory map |
+
+A page that moves gets its old address in `aliases`, so that links to it still work.
 
 To see the site here: `pip install ombryt`, and `ombryt serve docs`.
 
 [`library`](library) is the source of what `spr`, `print`, `music` and the others do.
 
-`src/console.md`, `src/references`, most of `src/guides`, `library`, `../examples` and `../c-kit` are from [Hexagon/hemulator](https://github.com/Hexagon/hemulator), commit `35e130c` (30 December 2026), with `jump.s16` from [#1388](https://github.com/Hexagon/hemulator/pull/1388), under the MIT license: see [LICENSE](LICENSE). Titles and links were changed. The originals may be newer.
+`src/console.md`, `src/hardware`, most of `src/make`, `library`, `../examples` and `../c-kit` are from [Hexagon/hemulator](https://github.com/Hexagon/hemulator), commit `35e130c` (30 December 2026), with `jump.s16` from [#1388](https://github.com/Hexagon/hemulator/pull/1388), under the MIT license: see [LICENSE](LICENSE). Titles and links were changed. The originals may be newer.

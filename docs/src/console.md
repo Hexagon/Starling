@@ -1,41 +1,45 @@
 ---
 title: "The console"
-description: "Starling-16 is a made-up 16-bit console in Hemulator, built from real chips, with four built-in games."
+description: "What the Starling-16 is: a made-up 16-bit console built from real chips, what it can do, its built-in games, and its limits."
 nav_order: 2
 ---
 
-# Starling-16
+# The Starling-16
 
-**Status**: ✅ Functional
+The Starling-16 is a 16-bit console that never existed. It was made up for the emulator [Hemulator](https://hemulator.56k.guru), from real chips of its time, and games only get what those chips can do. Nobody has built one yet.
 
-A 16-bit console that never existed, made up for Hemulator from real chips of its time. It comes with four games, and you can make your own.
+![Three of the games built into the console: a platform game, a space shooter and a motorcycle game](/img/games.png)
 
-## Files
+## What It Has
 
-`.s16`, either a game in Lua as plain text, or a ROM
+| | |
+| --- | --- |
+| Processor | 68000 at 10.74 MHz |
+| Memory | 256 KB of RAM |
+| Picture | 256 x 224 dots, 512 colors, 60 frames a second |
+| Video chips | Two of the PC Engine family, with 64 sprites each |
+| Sound | Six voices |
+| Pads | Two, with the same buttons as that of the SNES |
+| Cartridges | Up to 4 MB, with saves |
 
-## Built-in Games
+Every chip and the memory map are in the [hardware reference](hardware/index.md).
 
-Choose **File** > **New Machine** > **Other** > **Starling-16** and start it without a cartridge. Its menu has four [games](games/index.md): *Star Blaster*, *Brick Bounce*, *Pip's Big Jump* and *Night Torque*, a motorcycle game with three scrolling levels. Start and Select together go back to the menu.
+## What Runs on It
 
-## The Console
+- Four [games](use/games/index.md) are built in: *Pip's Big Jump*, *Night Torque*, *Star Blaster* and *Brick Bounce*
+- [Programs](use/programs/index.md), such as a PC that runs MS-DOS 2.0
+- Your own games, in [Lua](make/lua.md) or [C](make/c.md)
 
-- 68000 processor at 10.74 MHz with 256 KB of RAM
-- 256x224 pixels, 512 colors, 60 frames per second
-- Two video chips of the PC Engine family, with 64 sprites each
-- Six voices
-- Two pads with the same buttons as that of the SNES
-- Saves on the cartridge
-
-## Your Own Games
-
-- **[Make a Starling-16 game](guides/starling-16-first-game.md)**, step by step
-- **[Starling-16 Lua](guides/starling-16-lua.md)**, everything in the language
-- **[Starling-16 hardware and C](guides/starling-16-machine.md)**
+They are files with the extension `.s16`: either a game in Lua as plain text, or a ROM.
 
 ## Known Limitations
 
 - The built-in games forget their best results when the console is turned off. Only games on a cartridge have saves
 - Nobody has built the console yet, so games have only run in Hemulator
-- The project for games in C has not been tried with a compiler yet
-- Games for the Starling-16 of version 0.0.51 and earlier may need changes, since the language is stricter now
+- The project for games in C has not been tried with every version of GCC
+- Games for the Starling-16 of Hemulator 0.0.51 and earlier may need changes, since the language is stricter now
+
+## Go On
+
+- **[Use the console](use/index.md)**: start it in Hemulator, and play
+- **[Make games](make/index.md)**: all you need is a text editor

@@ -2,7 +2,8 @@
 title: "Your first game"
 description: "Make a game step by step for the Starling-16. All you need is Hemulator and a text editor."
 parent: "Make games"
-nav_order: 2
+nav_order: 1
+aliases: [/guides/starling-16-first-game/]
 ---
 
 # Make a Starling-16 Game
@@ -189,6 +190,8 @@ There are two kinds of pictures, and the difference is important:
 
 ## More
 
-- [Everything in the language](starling-16-lua.md)
-- [How the console works, and how to program it in C](starling-16-machine.md)
-- [The games that are built in](https://github.com/Hexagon/hemulator/tree/main/crates/systems/starling/src/games): a shooter, a game with bricks and one with jumping
+- [Everything in the language](lua.md)
+- [Recipes and pitfalls](recipes.md)
+- [Games in C](c.md)
+- [How the console works](../hardware/index.md)
+- [What to look at in finished games](index.md#learn-from-finished-games)

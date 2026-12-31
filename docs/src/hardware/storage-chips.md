@@ -1,8 +1,9 @@
 ---
 title: "EEPROM saves"
 description: "EEPROM saves of the Starling-16, as Hemulator emulates it."
-parent: "Hardware references"
+parent: "Hardware reference"
 nav_order: 4
+aliases: [/references/storage-chips/]
 ---
 
 # WD2793, 93C and 24C EEPROM in Hemulator

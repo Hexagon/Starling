@@ -1,20 +1,14 @@
 ---
 title: "Compiler and code"
-description: "Compiler and code of the Starling-16, as Hemulator emulates it."
-parent: "Hardware references"
+description: "How games in Lua become ROMs: the compiler of the Starling-16 and its code in Hemulator."
+parent: "Make games"
 nav_order: 5
+aliases: [/references/compiler/]
 ---
-# Starling-16
 
-A 16-bit console that never existed, made up from real chips of its time.
+# Compiler and Code
 
-For players and people who make games:
-- [The console](../console.md)
-- [Make a game](../guides/starling-16-first-game.md)
-- [The language](../guides/starling-16-lua.md)
-- [The hardware, its memory map, and games in C](../guides/starling-16-machine.md)
-
-This page is about the code.
+This page is about the code of the Starling-16 in [Hemulator](https://github.com/Hexagon/hemulator/tree/main/crates/systems/starling), for those who want to change the compiler, the library or the emulated machine. You do not need it to make games.
 
 ## Parts
 
@@ -57,4 +51,4 @@ The C project is not compiled by a test, since that needs GCC for the 68000.
 
 ## Sources
 
-See the references for the [68000](68000.md), [HuC6270](huc6270.md) and [HuC6280](huc6280.md). The compiler, the library and the games were written for Hemulator.
+See the references for the [68000](../hardware/68000.md), [HuC6270](../hardware/huc6270.md) and [HuC6280](../hardware/huc6280.md). The compiler, the library and the games were written for Hemulator.
