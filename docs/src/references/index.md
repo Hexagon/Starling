@@ -2,7 +2,7 @@
 title: "Hardware references"
 description: "How Hemulator emulates the chips of the Starling-16."
 has_children: true
-nav_order: 5
+nav_order: 6
 ---
 
 # Hardware References
