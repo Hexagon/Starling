@@ -191,4 +191,4 @@ There are two kinds of pictures, and the difference is important:
 
 - [Everything in the language](starling-16-lua.md)
 - [How the console works, and how to program it in C](starling-16-machine.md)
-- [The games that are built in](https://github.com/Hexagon/hemulator/tree/main/crates/systems/starling/src/games): a shooter, a game with bricks and one with jumping
+- [The finished games](https://github.com/Oliodh/Starling/tree/main/examples/games): a shooter, a game with bricks and one with jumping

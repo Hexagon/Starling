@@ -228,7 +228,7 @@ G4 B4 D5 B4 C5 - - .
 - **A variable keeps its type.** A number cannot become a text later.
 - **Functions cannot be values or be inside others.** Use `if` or `elseif` to choose.
 - **`image` works in cells of 8 x 8 dots** and replaces everything there. Small images are a fast way to change parts of the screen.
-- **Start and Select together** go back to the menu of the console.
+- **Start and Select together** go back to the first game of a ROM that has several, such as a menu. With one game they do nothing of their own.
 - **Only save when something changes**, not in every frame.
 
 ## If it is slow
@@ -259,8 +259,8 @@ Rename `game.rom` to `game.s16` and open it in Hemulator.
 | --- | --- |
 | [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
 | [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
-| [`examples/built-in/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16) | A short complete game |
-| [`examples/built-in/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16) | A shooter |
-| [`examples/built-in/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16) | A platform game |
-| [`examples/built-in/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/torque.s16) | A motorcycle game with scrolling levels |
+| [`examples/games/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/bricks.s16) | A short complete game |
+| [`examples/games/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/blaster.s16) | A shooter |
+| [`examples/games/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/jump.s16) | A platform game |
+| [`examples/games/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/torque.s16) | A motorcycle game with scrolling levels |
 | [`library/`](https://github.com/Oliodh/Starling/blob/main/docs/library) | How `spr`, `print` and the others work inside |
