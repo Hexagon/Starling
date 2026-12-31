@@ -2,7 +2,7 @@
 title: "Compiler and code"
 description: "How games in Lua become ROMs: the compiler of the Starling-16 and its code in Hemulator."
 parent: "Make games"
-nav_order: 5
+nav_order: 6
 aliases: [/references/compiler/]
 ---
 

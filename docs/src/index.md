@@ -19,8 +19,8 @@ The home of the [Starling-16](console.md): a 16-bit console that never existed, 
 | --- | --- |
 | **[The console](console.md)** | What it is, and what it can do |
 | **[Use the console](use/index.md)** | Start it in Hemulator, with [games](use/games/index.md) and [programs](use/programs/index.md) to download |
-| **[Make games](make/index.md)** | From your [first game](make/first-game.md) to the [language reference](make/lua.md) |
-| **[Hardware reference](hardware/index.md)** | The chips and the memory map |
+| **[Make games](make/index.md)** | From your [first game](make/first-game.md) to a [complete one](make/complete-game.md), and the [language reference](make/lua.md) |
+| **[Hardware reference](hardware/index.md)** | The [specification](hardware/specification.md), the chips, and how one [could be built](hardware/building.md) |
 
 ## Programs
 

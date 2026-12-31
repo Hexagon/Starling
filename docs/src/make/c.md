@@ -2,7 +2,7 @@
 title: "Games in C"
 description: "Games for the Starling-16 in C: the project, the program starling, differences from Lua, and what the library uses."
 parent: "Make games"
-nav_order: 4
+nav_order: 5
 ---
 
 # Games in C
@@ -77,4 +77,4 @@ A game in Lua, and one in C that uses the library, has this in memory:
 
 The first HuC6270 shows the drawings and the last 64 sprites. The second one shows the map and the other sprites. After `behind`, the map is on the first one and the drawings on the second one. The chip with the drawings interrupts where a strip begins. If there are layers, they are its sprites, and the first one shows the other sprites, up to 64.
 
-The addresses of the chips are in the [memory map](../hardware/index.md#memory-map).
+The addresses of the chips are in the [memory map](../hardware/specification.md#memory-map).

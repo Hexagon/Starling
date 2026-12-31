@@ -6,7 +6,7 @@ nav_order: 2
 
 # The Starling-16
 
-The Starling-16 is a 16-bit console that never existed. It was made up for the emulator [Hemulator](https://hemulator.56k.guru), from real chips of its time, and games only get what those chips can do. Nobody has built one yet.
+The Starling-16 is a 16-bit console that never existed. It was made up for the emulator [Hemulator](https://hemulator.56k.guru), from real chips of its time, and games only get what those chips can do. Nobody has built one yet, but in theory it [could be done](hardware/building.md).
 
 ![Three of the games built into the console: a platform game, a space shooter and a motorcycle game](/img/games.png)
 
@@ -22,7 +22,7 @@ The Starling-16 is a 16-bit console that never existed. It was made up for the e
 | Pads | Two, with the same buttons as that of the SNES |
 | Cartridges | Up to 4 MB, with saves |
 
-Every chip and the memory map are in the [hardware reference](hardware/index.md).
+Every detail is in the [hardware specification](hardware/specification.md).
 
 ## What Runs on It
 

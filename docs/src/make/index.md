@@ -13,6 +13,7 @@ A game for the Starling-16 is one text file. All you need is a text editor, and 
 | Page | What for |
 | --- | --- |
 | **[Your first game](first-game.md)** | Start here: step by step |
+| **[A complete game](complete-game.md)** | The next step: a platform game with levels, enemies and saves |
 | **[Recipes and pitfalls](recipes.md)** | Pieces to copy, and what often goes wrong |
 | **[Language reference](lua.md)** | Every function, with examples, and the error messages |
 | **[Games in C](c.md)** | When Lua is not enough, and how to make ROMs |
@@ -41,7 +42,7 @@ No other tools are needed. To make a ROM, use the [program `starling`](c.md#the-
 | Saves | 1024 numbers |
 | Pads | 2, with the buttons of the SNES pad |
 
-More in the [hardware reference](../hardware/index.md).
+More in the [hardware specification](../hardware/specification.md).
 
 ## What a file looks like
 
@@ -68,7 +69,7 @@ end
 
 After the program come the parts: `@sprite`, `@palette`, `@image`, `@layer`, `@tile`, `@map`, `@tune` and `@wave`.
 
-**The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites and the map do not stay, so show them in every `draw`.
+**The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites do not stay, so show them in every `draw`. Call `map` there too, since that is what scrolls it.
 
 ## Learn from finished games
 
@@ -76,6 +77,7 @@ After the program come the parts: `@sprite`, `@palette`, `@image`, `@layer`, `@t
 | --- | --- |
 | [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
 | [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
+| [`examples/platform.s16`](https://github.com/Oliodh/Starling/blob/main/examples/platform.s16) | The platform game of [the guide](complete-game.md) |
 | [`examples/built-in/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16) | A short complete game |
 | [`examples/built-in/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16) | A shooter |
 | [`examples/built-in/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16) | A platform game |

@@ -186,12 +186,14 @@ What is new:
 There are two kinds of pictures, and the difference is important:
 
 - **Drawings stay.** What `print`, `rectfill`, `line` and the others draw stays on the screen until something is drawn over it. Draw it when it changes, and not in every frame: the console is not that fast.
-- **Sprites and the map do not stay.** Show them with `spr` and `map` in every `draw()`. They are fast, so use them for everything that moves.
+- **Sprites do not stay.** Show them with `spr` in every `draw()`. They are fast, so use them for everything that moves.
+- **The map** is a third layer, for levels. Call `map` in every `draw()` too: that is what scrolls it.
 
 ## More
 
+- **[A complete game](complete-game.md)**: the next step, a platform game with levels, enemies and saves
 - [Everything in the language](lua.md)
 - [Recipes and pitfalls](recipes.md)
 - [Games in C](c.md)
-- [How the console works](../hardware/index.md)
+- [How the console works](../hardware/specification.md)
 - [What to look at in finished games](index.md#learn-from-finished-games)

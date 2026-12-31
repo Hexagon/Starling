@@ -2,13 +2,13 @@
 title: "Recipes and pitfalls"
 description: "Tested pieces of code to copy for Starling-16 games, common pitfalls, and what to do if a game is slow."
 parent: "Make games"
-nav_order: 2
+nav_order: 3
 aliases: [/guides/making-games/]
 ---
 
 # Recipes and Pitfalls
 
-Small pieces to copy, and what often goes wrong. Each recipe is a whole program that you can run. New to this? Do the [step-by-step guide](first-game.md) first.
+Small pieces to copy, and what often goes wrong. Each recipe is a whole program that you can run. New to this? Do [your first game](first-game.md) and [a complete game](complete-game.md) first.
 
 ## Recipes
 
@@ -175,6 +175,7 @@ G4 B4 D5 B4 C5 - - .
 
 - **A changing number needs a background color**: `print(score, 8, 8, 7, 1, 1)`. Otherwise the old digits stay visible.
 - **There are no bit operations** for games. Use `// 2`, `* 2` and `% 2`: powers of two are fast. For AND, OR and XOR, make a table, as in [`chip8/src/emulator.s16`](https://github.com/Oliodh/Starling/blob/main/chip8/src/emulator.s16).
+- **The map stays when `map` is not called.** To hide it, on a title screen for example, use `loadmap` with an empty map and show that one.
 - **`frame()` counts updates**, not frames of the screen. If a game is too slow, it does not show that.
 - **A program cannot read files.** Data can be put in a `@map` and read with `mget`. That is how the CHIP-8 games are stored.
 - **A variable keeps its type.** A number cannot become a text later.

@@ -2,7 +2,7 @@
 title: "EEPROM saves"
 description: "EEPROM saves of the Starling-16, as Hemulator emulates it."
 parent: "Hardware reference"
-nav_order: 4
+nav_order: 5
 aliases: [/references/storage-chips/]
 ---
 

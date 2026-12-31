@@ -6,8 +6,8 @@ The pages are in [`src`](src), and the site is made of them by [ombryt](https://
 | --- | --- |
 | [`console.md`](src/console.md) | What the console is |
 | [`use`](src/use) | How to use it in Hemulator, with `games` and `programs` |
-| [`make`](src/make) | How to make games: guide, recipes, language, C, compiler |
-| [`hardware`](src/hardware) | Chips and memory map |
+| [`make`](src/make) | How to make games: guides, recipes, language, C, compiler |
+| [`hardware`](src/hardware) | Specification, chips, and how to build one |
 
 A page that moves gets its old address in `aliases`, so that links to it still work.
 
