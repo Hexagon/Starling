@@ -6,7 +6,7 @@ on:
     paths:
       - "docs/**"
       - "roms/**"
-      - "examples/built-in/**"
+      - "examples/games/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -33,7 +33,7 @@ jobs:
       - name: Put the programs and games on the site
         run: |
           cp -r roms docs/src/roms
-          cp examples/built-in/{blaster,bricks,jump,torque}.s16 docs/src/roms/
+          cp examples/games/{blaster,bricks,jump,torque}.s16 docs/src/roms/
       - name: Build site
         run: ombryt -C docs build --strict
       - uses: actions/upload-pages-artifact@v5
