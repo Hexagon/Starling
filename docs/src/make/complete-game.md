@@ -403,4 +403,4 @@ From easy to hard:
 5. Put mountains [behind the map](lua.md#layers-and-strips), and let them move slower than the ground
 6. Add a boss that needs three hits
 
-Other kinds of games use the same parts. A **shooter** has a list of shots and one of enemies, as in [*Star Blaster*](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16). A game **seen from above** has the walls of this one, without gravity: see [Walls from a map](recipes.md#walls-from-a-map). A **puzzle** may need only a map and a cursor.
+Other kinds of games use the same parts. A **shooter** has a list of shots and one of enemies, as in [*Star Blaster*](https://github.com/Oliodh/Starling/blob/main/examples/games/blaster.s16). A game **seen from above** has the walls of this one, without gravity: see [Walls from a map](recipes.md#walls-from-a-map). A **puzzle** may need only a map and a cursor.

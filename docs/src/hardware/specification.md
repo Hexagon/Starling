@@ -104,7 +104,7 @@ That is all that a ROM needs. A program that does not use the [library](../make/
 
 ### Pages
 
-A ROM can hold several programs, each starting on a page of 256 KB. The menu of the built-in games works like this:
+A ROM can hold several programs, each starting on a page of 256 KB. A menu that starts them works like this:
 
 1. Write the number of the page, 0 to 15, to `$8000C1`.
 2. Execute `RESET`, from RAM, since the ROM changes places.

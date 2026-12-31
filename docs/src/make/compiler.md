@@ -19,10 +19,10 @@ This page is about the code of the Starling-16 in [Hemulator](https://github.com
 | Processor and chips | `emu_core`: 68000, HuC6270, HuC6202, HuC6260, sound of the HuC6280, 24C65 |
 | Compiler for games in Lua | `src/compiler/` |
 | The library that every game calls | `src/library/`, in the same language |
-| Built-in menu and games | `src/games/` |
+| Start screen, without a cartridge | `src/start.s16` |
 | Files for games in C | `src/kit/`, `src/compiler/kit.rs` |
 | Command line program `starling` | `src/bin/starling.rs` |
-| Games of the guide | `examples/` |
+| Programs of the guides, for the tests | `examples/` |
 
 ## The Compiler
 
@@ -34,13 +34,13 @@ A text file goes through these steps:
 4. `codegen.rs` makes 68000 code, and `asm.rs` its bytes.
 5. `start.rs` has the start of the ROM and the handlers of exceptions.
 
-The library is compiled the same way, once, and is in every ROM. `layout.rs` has all the addresses that both sides know. `builtins.rs` has the functions of the library with their parameters. A new one goes there, into `src/library/` and into the guide: a test fails if the guide does not have it.
+The library is compiled the same way, once, and is in every ROM. `layout.rs` has all the addresses that both sides know. `builtins.rs` has the functions of the library with their parameters. A new one goes there, into `src/library/` and into the [guide](lua.md) here.
 
 If a file has a mistake, the machine gets a ROM that shows the message, so the console itself never needs to know about files in Lua.
 
 ## Tests
 
-`cargo test -p emu_starling`. The tests also run every program in the guides, and the built-in games with random buttons.
+`cargo test -p emu_starling`. The tests also run every program in `examples/`.
 
 The C project is not compiled by a test, since that needs GCC for the 68000.
 

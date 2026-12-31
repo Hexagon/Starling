@@ -78,8 +78,8 @@ After the program come the parts: `@sprite`, `@palette`, `@image`, `@layer`, `@t
 | [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
 | [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
 | [`examples/platform.s16`](https://github.com/Oliodh/Starling/blob/main/examples/platform.s16) | The platform game of [the guide](complete-game.md) |
-| [`examples/built-in/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16) | A short complete game |
-| [`examples/built-in/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16) | A shooter |
-| [`examples/built-in/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16) | A platform game |
-| [`examples/built-in/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/torque.s16) | A motorcycle game with scrolling levels |
+| [`examples/games/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/bricks.s16) | A short complete game |
+| [`examples/games/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/blaster.s16) | A shooter |
+| [`examples/games/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/jump.s16) | A platform game |
+| [`examples/games/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/torque.s16) | A motorcycle game with scrolling levels |
 | [`library/`](https://github.com/Oliodh/Starling/blob/main/docs/library) | How `spr`, `print` and the others work inside |

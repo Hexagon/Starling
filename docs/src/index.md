@@ -13,7 +13,7 @@ nav_order: 1
 
 The home of the [Starling-16](console.md): a 16-bit console that never existed, made up for [Hemulator](https://hemulator.56k.guru) from real chips.
 
-![Three of the games built into the console: a platform game, a space shooter and a motorcycle game](/img/games.png)
+![Three games for the console: a platform game, a space shooter and a motorcycle game](/img/games.png)
 
 | | |
 | --- | --- |

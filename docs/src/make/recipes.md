@@ -181,7 +181,7 @@ G4 B4 D5 B4 C5 - - .
 - **A variable keeps its type.** A number cannot become a text later.
 - **Functions cannot be values or be inside others.** Use `if` or `elseif` to choose.
 - **`image` works in cells of 8 x 8 dots** and replaces everything there. Small images are a fast way to change parts of the screen.
-- **Start and Select together** go back to the menu of the console.
+- **Start and Select together** go back to the first game of a ROM that has several, such as a menu. With one game they do nothing of their own.
 - **Only save when something changes**, not in every frame.
 
 ## If it is slow

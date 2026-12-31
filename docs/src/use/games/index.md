@@ -8,9 +8,7 @@ aliases: [/games/]
 
 # Games
 
-These games are built into the console: start the [Starling-16](../index.md#start-the-built-in-games) without a cartridge, and choose one in its menu.
-
-You can also download a game and open it in Hemulator with **Ctrl+O**, or drop it on the window. As a cartridge, Night Torque saves your best times. The file is the source as well, so you can change it in a text editor.
+Download a game and open it in Hemulator with **Ctrl+O**, or drop it on the window. [Use the console](../index.md) has more on that, and the keys. Night Torque saves your best times. The file is the source as well, so you can change it in a text editor.
 
 > The games here need a version of [Hemulator](https://hemulator.56k.guru) that is newer than 0.0.51.
 
@@ -27,7 +25,7 @@ Get Pip to the flag, through a meadow and a desert. Bump bricks from below to br
 | Left, right | Walk |
 | A or B | Jump. Hold it to jump higher |
 
-<a href="/roms/jump.s16" download>Download jump.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16)
+<a href="/roms/jump.s16" download>Download jump.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/jump.s16)
 
 ## Night Torque
 
@@ -44,7 +42,7 @@ A motorcycle, a neon night and a lot of gravity. Take all cells, then ride into 
 | Start | Try again |
 | Select | To the title |
 
-<a href="/roms/torque.s16" download>Download torque.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/built-in/torque.s16)
+<a href="/roms/torque.s16" download>Download torque.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/torque.s16)
 
 ## Star Blaster
 
@@ -57,7 +55,7 @@ Every 200 points a new wave comes, faster than the one before and with new enemi
 | Arrows | Move |
 | A or B | Shoot. Hold A to keep shooting |
 
-<a href="/roms/blaster.s16" download>Download blaster.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16)
+<a href="/roms/blaster.s16" download>Download blaster.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/blaster.s16)
 
 ## Brick Bounce
 
@@ -70,7 +68,7 @@ Break every brick. Where the ball hits the paddle sets where it goes.
 | Left, right | Move the paddle |
 | A | Serve the ball |
 
-<a href="/roms/bricks.s16" download>Download bricks.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16)
+<a href="/roms/bricks.s16" download>Download bricks.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/bricks.s16)
 
 ## Make Your Own
 
