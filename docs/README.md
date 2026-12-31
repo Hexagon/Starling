@@ -11,7 +11,14 @@ The pages are in [`src`](src), and the site is made of them by [ombryt](https://
 
 A page that moves gets its old address in `aliases`, so that links to it still work.
 
-To see the site here: `pip install ombryt`, and `ombryt serve docs`.
+To see the site here, with the downloads that it links to:
+
+```
+pip install ombryt
+cp -r roms docs/src/
+cp examples/games/*.s16 docs/src/roms/
+ombryt -C docs serve
+```
 
 [`library`](library) is the source of what `spr`, `print`, `music` and the others do.
 
