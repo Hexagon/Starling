@@ -459,7 +459,7 @@ What helps:
 
 ## Dream Machine
 
-The [hardware map](starling-16-machine.md) describes the native registers. The [Dream Lab](../games/index.md) demonstrates real GSU instructions, sample playback and optional mouse.
+The [hardware map](starling-16-machine.md) describes the native registers. The [Dream Lab](../games/index.md) demonstrates real GSU triangle rasterization, rotation, interrupt callbacks, sample playback and optional mouse.
 
 | Function | Meaning |
 | --- | --- |
@@ -477,3 +477,52 @@ The [hardware map](starling-16-machine.md) describes the native registers. The [
 | `sample_stop(voice)` | Key off the chosen sample voice |
 
 Use either the supplied APU driver or your own SPC program. The PSG functions are unchanged.
+
+
+### Filled triangles and rotation
+
+| Function | Meaning |
+| --- | --- |
+| `triangle(x1, y1, x2, y2, x3, y3, [color])` | Draw a filled triangle in the ordinary drawing layer; clipped to 256 × 224 |
+| `rotate_x(x, y, angle)`, `rotate_y(x, y, angle)` | Rotated X and Y coordinates, with 16.16 fixed-point numbers and radians |
+| `rotate(x, y, angle, [component])` | Same rotation: component 0 gives X, 1 gives Y (default 0) |
+| `gsu_clear([width], [height])` | Clear the private canvas (default 256 × 192), rounded up to whole tiles |
+| `gsu_triangle(x1, y1, x2, y2, x3, y3, [color])` | Clip and rasterize a triangle on the GSU itself, on the 256 × 192 4bpp canvas; returns true when complete |
+| `gsu_present(x, y, width, height, [row])` | Upload a rectangle of the canvas from its origin to the normal drawing layer; all four dimensions/coordinates are multiples of 8 |
+
+The three GSU canvas functions return false if the GSU is busy or arguments are invalid. The color is a nibble 0–15 (0 erases pixels); the destination palette row is chosen by `gsu_present`. Clear once, draw as many overlapping triangles as you need, then present just the changed rectangle. These helpers own the first 24 KiB of GSU RAM for the canvas and use code at $8000 and above. Do not mix them with a running raw GSU program. Each triangle has a bounded, synchronous wait for native STOP. The CPU prepares scanline endpoints and copies native tiles to video RAM; fixed-point rotation is on the CPU. No 60 FPS throughput is claimed.
+
+```lua
+function init()
+  local angle = pi / 8
+  local x = 24 + flr(rotate_x(18, 0, angle))
+  local y = 24 + flr(rotate_y(18, 0, angle))
+  if not gsu_clear(48, 48) then fail("GSU BUSY") end
+  if not gsu_triangle(24, 24, x, y, 4, 4, 9) then fail("GSU TRIANGLE") end
+  if not gsu_present(104, 80, 48, 48) then fail("GSU PRESENT") end
+end
+```
+
+### Interrupt hooks
+
+Define optional no-argument functions `irq2()` and `irq3()`. The library counts the
+native interrupt events and invokes these hooks in the game loop before `update()`
+if the count changed. It acknowledges GSU STOP automatically. Hooks can use ordinary
+Lua functions, including drawing; multiple events in one frame may be coalesced.
+`irq_count(level)` returns the wrapping 16-bit count for levels 2 and 3. Other
+levels return zero. Level 2 is reserved for a future cartridge expansion device;
+there is currently no hardware source for it.
+
+```lua
+function irq3()
+  print("GSU IRQ: " .. irq_count(3), 8, 8, 7, 1, 0)
+end
+```
+
+For C or low-level native code, `irq_native(level, address)` installs a synchronous
+callback (0 removes it); use an even 68000 routine address, not a Lua function value.
+Prefer the deferred hooks in Lua. The native callback is executed by the ISR with all
+registers preserved by the trampoline, and must return normally with RTS, be short,
+and avoid the non-reentrant SDK. A cartridge callback must acknowledge its own
+interrupt source. GSU IRQ acknowledgement is already handled by the trampoline.
+Video interrupts 4 and 6 remain reserved for the library.

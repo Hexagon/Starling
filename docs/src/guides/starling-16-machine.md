@@ -62,6 +62,24 @@ A program that does not use the library has the whole machine for itself: a ROM 
 
 The expansion interface is reserved, not an implemented expansion chip. The mouse is a latched relative interface rather than a serial SNES wire implementation.
 
+### Custom interrupts and geometry
+
+Native IRQ2 (expansion) and IRQ3 (GSU) have library trampolines, wrapping counters
+and optional immediate callbacks. The game header contains pointers to `irq2()`
+and `irq3()` at $010034 and $010038, respectively (zero when absent). These deferred
+callbacks run before the next game update. For C, `irq_native(3, handler)` registers
+a normal, short C routine called synchronously by the interrupt trampoline; pass 0
+to remove it. Video IRQ4 and IRQ6 remain under library control. The GSU interrupt
+is acknowledged before a native callback executes; level 2 needs acknowledgement
+by any future cartridge device's native handler.
+
+The native 4bpp triangle canvas is 256 × 192, with tile number
+`column * 24 + row` and 32 bytes per tile, in private RAM $0000–$5FFF. The CPU
+generates clipped scanline endpoints and native PLOT/LOOP code starting at $8000.
+`gsu_present` transfers finished tiles across the real system bus. The normal
+`triangle` and fixed-point rotation functions are CPU operations. See the
+[Lua guide](starling-16-lua.md) for all calls.
+
 ## What the Library Uses
 
 A game in Lua, and one in C that uses the library, has this in memory:
@@ -90,13 +108,13 @@ Hemulator opens ROMs if their name ends with `.s16`, too.
 
 ## Games in C
 
-You need GCC for the 68000, such as `m68k-elf-gcc`, and `make`.
+You need GCC for the 68000, such as `m68k-elf-gcc` or `m68k-linux-gnu-gcc`, and `make`.
 
 1. `starling new mygame` makes a folder with a small game.
-2. `make` in that folder makes `game.rom`.
+2. `make` in that folder makes `game.rom` (or `make CROSS=m68k-linux-gnu-` for the Linux cross compiler).
 3. Rename it to `game.s16` and open it in Hemulator.
 
-> This part is new, and the project has not been tried with every version of GCC. Please [report](https://github.com/Hexagon/hemulator/issues) what does not work.
+> GCC 14.2 (m68k-linux-gnu, -m68000) was used to compile and run the starter kit and an IRQ/geometry ROM in Hemulator. Other versions of GCC and real hardware remain unverified. Please [report](https://github.com/Hexagon/hemulator/issues) what does not work.
 
 The functions are the same as in [Lua](starling-16-lua.md), with these differences:
 
@@ -116,3 +134,29 @@ The functions are the same as in [Lua](starling-16-lua.md), with these differenc
 | `flr(rnd(6))` | `rnd(FIXED(6)) >> 16` |
 
 `fixed` is a number with 16 bits behind the point. Pictures, images, layers, maps and tunes are in `art.s16`, written as in Lua. A map, image, layer or tune has its name in C as well: `extern const char tune[];`, `extern const struct image hills;` and `extern const struct layer trees;`.
+
+
+A native C IRQ callback can record an event immediately, while the named deferred
+hook can safely call the drawing and audio library:
+
+```c
+#include "starling.h"
+
+static volatile int completed;
+static void gsu_done(void) { completed++; }
+
+void irq3(void) {
+    print("GSU DONE", 8, 8, 7, 1, NONE);
+}
+
+void init(void) {
+    irq_native(3, gsu_done);
+    gsu_clear(40, 40);
+    gsu_triangle(0, 0, 32, 0, 0, 32, 9);
+    gsu_present(104, 80, 40, 40, 0);
+    irq_native(3, 0);
+}
+
+void update(void) {}
+void draw(void) {}
+```

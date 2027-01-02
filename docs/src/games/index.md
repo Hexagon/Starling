@@ -71,9 +71,9 @@ Break every brick. Where the ball hits the paddle sets where it goes.
 
 ## Dream Lab
 
-![Dream Lab running in Hemulator, showing the GSU-plotted three-color shape](/img/dream-lab.png)
+![Dream Lab running in Hemulator, showing the rotating native GSU four-color shape and interrupt count](/img/dream-lab.png)
 
-Move a cube rasterized by the GSU-1 in private RAM and uploaded as native tiles. Hold A to play an original sample through the SPC700/S-DSP. X toggles mouse input; clicking plays the sample.
+Move a four-facet shape rasterized by the GSU-1 in private RAM and uploaded as native tiles. Press B to rotate it with the fixed-point helpers. The GSU completion IRQ counter is printed by a custom handler. Hold A to play an original sample through the SPC700/S-DSP. X toggles mouse input; clicking plays the sample.
 
 <a href="/roms/dream-lab.s16" download>Download dream-lab.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/dream-lab.s16)
 

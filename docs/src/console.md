@@ -39,6 +39,6 @@ Download one from the [games page](games/index.md) and open it in Hemulator with
 ## Known Limitations
 
 - Nobody has built the console yet, so games have only run in Hemulator
-- The C kit requires a 68000 cross compiler; the hardware has not been tested on physical chips
+- The C kit is verified with GCC 14.2 for m68k-linux-gnu; the hardware has not been tested on physical chips
 - Cartridge expansion is reserved; no expansion chip is implemented yet
 - Games for the Starling-16 of version 0.0.51 and earlier may need changes, since the language is stricter now

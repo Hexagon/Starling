@@ -120,5 +120,14 @@ int apu_dsp(int reg, int value);
 int apu_ram(int address, int value);
 void sample(int voice, int source, int pitch, int volume);
 void sample_stop(int voice);
+void triangle(int x1, int y1, int x2, int y2, int x3, int y3, int color);
+fixed rotate(fixed x, fixed y, fixed angle, int component);
+fixed rotate_x(fixed x, fixed y, fixed angle);
+fixed rotate_y(fixed x, fixed y, fixed angle);
+int gsu_clear(int width, int height);
+int gsu_triangle(int x1, int y1, int x2, int y2, int x3, int y3, int color);
+int gsu_present(int x, int y, int width, int height, int row);
+int irq_count(int level);
+int irq_native(int level, void (*handler)(void));
 
 #endif

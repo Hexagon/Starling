@@ -48,7 +48,7 @@ If a file has a mistake, the machine gets a ROM that shows the message, so the c
 
 `cargo test -p emu_starling`. The tests also run every program in `examples/`.
 
-The C project is not compiled by a test, since that needs GCC for the 68000.
+The regular tests do not require a cross compiler. The separate `dream_c_kit` test uses GCC for the 68000 to build and run the generated starter ROM and a geometry/interrupt ROM. It has passed with GCC 14.2 (`m68k-linux-gnu-`).
 
 ## Limitations
 
