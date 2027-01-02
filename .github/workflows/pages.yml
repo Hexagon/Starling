@@ -8,6 +8,12 @@ on:
       - "roms/**"
       - "examples/games/**"
       - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "roms/**"
+      - "examples/games/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,13 +33,14 @@ jobs:
         with:
           fetch-depth: 0 # ombryt dates the pages from git
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
       - uses: Hexagon/ombryt@v0
         with:
           version: "0.9.0"
       - name: Put the programs and games on the site
         run: |
           cp -r roms docs/src/roms
-          cp examples/games/{blaster,bricks,jump,torque}.s16 docs/src/roms/
+          cp examples/games/{blaster,bricks,jump,torque,dream-lab}.s16 docs/src/roms/
       - name: Build site
         run: ombryt -C docs build --strict
       - uses: actions/upload-pages-artifact@v5
@@ -41,6 +48,7 @@ jobs:
           path: ./docs/_site
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

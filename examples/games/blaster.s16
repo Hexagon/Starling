@@ -224,7 +224,7 @@ end
 function update()
   update_sky()
   if state ~= "play" then
-    if btnp("start") or btnp("a") then
+    if btnp("start", 0) or btnp("a", 0) then
       new_game()
       show("play")
       sfx("powerup", 2)
@@ -233,14 +233,14 @@ function update()
   end
 
   local speed = 2.5
-  if btn("left") then ship.x -= speed end
-  if btn("right") then ship.x += speed end
-  if btn("up") then ship.y -= speed end
-  if btn("down") then ship.y += speed end
+  if btn("left", 0) then ship.x -= speed end
+  if btn("right", 0) then ship.x += speed end
+  if btn("up", 0) then ship.y -= speed end
+  if btn("down", 0) then ship.y += speed end
   ship.x = mid(4, ship.x, 236)
   ship.y = mid(96, ship.y, 200)
 
-  if btnp("a") or btnp("b") or (btn("a") and frame() % 8 == 0) then
+  if btnp("a", 0) or btnp("b", 0) or (btn("a", 0) and frame() % 8 == 0) then
     add(shots, {x = ship.x + 7, y = ship.y - 8})
     sfx("shoot", 3)
   end
@@ -305,8 +305,8 @@ function draw()
     if state == "play" and (hurt == 0 or frame() % 6 < 3) then
       -- The picture is bigger than what can be hit.
       local picture = 48
-      if btn("left") ~= btn("right") then picture = 52 end
-      spr(picture, ship.x - 8, ship.y - 8, btn("right"), false, 12, 2, 2)
+      if btn("left", 0) ~= btn("right", 0) then picture = 52 end
+      spr(picture, ship.x - 8, ship.y - 8, btn("right", 0), false, 12, 2, 2)
     end
     for _, s in ipairs(shots) do spr(4, s.x, s.y) end
     for _, f in ipairs(foes) do show_foe(f) end

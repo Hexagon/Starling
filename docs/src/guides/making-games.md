@@ -25,9 +25,9 @@ No other tools are needed. To make a ROM: `starling build game.s16 game.rom`.
 | Sprites | 16 x 16 up to 32 x 64 dots, 128 on the screen, about 16 beside each other |
 | Pictures | 219 of 16 x 16 dots |
 | Map | Up to 128 x 64 pictures, scrolls in all directions |
-| Sound | 6 voices. Only voices 4 and 5 have noise |
-| Processor | 68000 at 10.74 MHz, about 179,000 clocks a frame |
-| Memory | 256 KB of RAM. A Lua game has 192 KB for program, pictures and images |
+| Sound | 6 PSG voices (4 and 5 have noise), plus 8 BRR sample voices |
+| Processor | 68000 at 14.32 MHz, about 239,000 clocks a frame |
+| Memory | 512 KiB RAM; up to 4 MiB cartridge ROM including the runtime |
 | Saves | 1024 numbers |
 | Pads | 2, with the buttons of the SNES pad |
 

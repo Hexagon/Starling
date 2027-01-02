@@ -1,6 +1,6 @@
 ---
 title: "Games"
-description: "Four games for the Starling-16: a platform game, a motorcycle game, a space shooter and a brick breaker. Free to download, with source."
+description: "Four games and Dream Lab for the Starling-16: a platform game, a motorcycle game, a space shooter and a brick breaker. Free to download, with source."
 nav_order: 3
 ---
 
@@ -8,7 +8,7 @@ nav_order: 3
 
 Download a game for the [Starling-16](../console.md) and open it in Hemulator with **Ctrl+O**, or drop it on the window. Night Torque saves your best times. The file is the source as well, so you can change it in a text editor.
 
-> The games here need a version of [Hemulator](https://hemulator.56k.guru) that is newer than 0.0.51.
+> These updated games need a [Hemulator](https://hemulator.56k.guru) build with Dream Machine support. All four games accept any of the four controllers.
 
 ## Pip's Big Jump
 
@@ -65,8 +65,17 @@ Break every brick. Where the ball hits the paddle sets where it goes.
 | --- | --- |
 | Left, right | Move the paddle |
 | A | Serve the ball |
+| X | Toggle mouse; move the paddle and click to serve |
 
 <a href="/roms/bricks.s16" download>Download bricks.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/bricks.s16)
+
+## Dream Lab
+
+![Dream Lab running in Hemulator, showing the rotating native GSU four-color shape and interrupt count](/img/dream-lab.png)
+
+Move a four-facet shape rasterized by the GSU-1 in private RAM and uploaded as native tiles. Press B to rotate it with the fixed-point helpers. The GSU completion IRQ counter is printed by a custom handler. Hold A to play an original sample through the SPC700/S-DSP. X toggles mouse input; clicking plays the sample.
+
+<a href="/roms/dream-lab.s16" download>Download dream-lab.s16</a> | [Source](https://github.com/Oliodh/Starling/blob/main/examples/games/dream-lab.s16)
 
 ## Make Your Own
 

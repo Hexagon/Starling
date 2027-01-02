@@ -175,7 +175,7 @@ end
 - `@image` has lines of dots, all of the same width: a multiple of 8, up to 256. There can be up to 224 lines.
 - In the lines 1, 9, 17 and so on, there can be a space and a letter or number for every 8 dots: the row of colors, from `0` to `f`, of that block of 8 x 8 dots.
 - An image takes the place of what was there, also where its dots are `.`. One for the whole screen takes several frames, so draw it in `init`.
-- A game in Lua has 192 KB for its program, pictures and images together. An image for the whole screen has 29 KB.
+- A cartridge has up to 4 MiB ROM including the library, program, pictures and images. An image for the whole screen has 29 KB.
 
 ## Maps
 
@@ -330,13 +330,13 @@ A layer has 256 to 512 dots in a line, in steps of 32, and up to 64 lines. It go
 - `btn(button, [player])` is true while the button is held.
 - `btnp(button, [player])` is true in the frame when it is pressed.
 
-The buttons are `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"start"` and `"select"`. `player` is 1 or 2.
+The buttons are `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"start"` and `"select"`. `player` is 1–4 (default 1), or 0 to accept any controller.
 
 `hit(x1, y1, width1, height1, x2, y2, width2, height2)` is true if two boxes touch.
 
 ## Sound
 
-There are six voices, from 0 to 5.
+There are six PSG voices, from 0 to 5. The separate SPC700/S-DSP provides eight sampled voices.
 
 | Function | What it does |
 | --- | --- |
@@ -455,3 +455,74 @@ What helps:
 | The memory is full | Too much is kept in tables. Use `remove` for what is gone |
 
 `fail(text)` stops the game with a message of your own, which helps to find mistakes.
+
+
+## Dream Machine
+
+The [hardware map](starling-16-machine.md) describes the native registers. The [Dream Lab](../games/index.md) demonstrates real GSU triangle rasterization, rotation, interrupt callbacks, sample playback and optional mouse.
+
+| Function | Meaning |
+| --- | --- |
+| `chip(mask)` | Checks Dream revision and capabilities: 1 GSU, 2 SPC, 4 four pads, 8 mouse |
+| `mouse_enable([yes])` | Opt into relative mouse input (default true) |
+| `mouse(axis)` | 0 horizontal, 1 vertical, 2 button mask (1 left, 2 right) |
+| `gsu_read(reg)`, `gsu_write(reg, value)` | Byte access at GSU register offset |
+| `gsu_ram_read(offset)`, `gsu_ram_write(offset, value)` | Private GSU RAM; inaccessible while owned by GSU |
+| `gsu_tile(offset, x, y, [row])` | Copy one native 4bpp tile to an aligned drawing cell, only when GO is clear |
+| `apu_read(port)`, `apu_write(port, value)` | SPC ports 0–3 |
+| `apu_init()` | Upload original command driver using the real IPL; returns success |
+| `apu_dsp(reg, value)` | Write a DSP register via driver |
+| `apu_ram(address, value)` | Write an SPC RAM byte via driver |
+| `sample(voice, source, pitch, [volume])` | Trigger a BRR sample (voices 0–7, directory at $0400, pitch $1000 nominal, volume 0–127) |
+| `sample_stop(voice)` | Key off the chosen sample voice |
+
+Use either the supplied APU driver or your own SPC program. The PSG functions are unchanged.
+
+
+### Filled triangles and rotation
+
+| Function | Meaning |
+| --- | --- |
+| `triangle(x1, y1, x2, y2, x3, y3, [color])` | Draw a filled triangle in the ordinary drawing layer; clipped to 256 × 224 |
+| `rotate_x(x, y, angle)`, `rotate_y(x, y, angle)` | Rotated X and Y coordinates, with 16.16 fixed-point numbers and radians |
+| `rotate(x, y, angle, [component])` | Same rotation: component 0 gives X, 1 gives Y (default 0) |
+| `gsu_clear([width], [height])` | Clear the private canvas (default 256 × 192), rounded up to whole tiles |
+| `gsu_triangle(x1, y1, x2, y2, x3, y3, [color])` | Clip and rasterize a triangle on the GSU itself, on the 256 × 192 4bpp canvas; returns true when complete |
+| `gsu_present(x, y, width, height, [row])` | Upload a rectangle of the canvas from its origin to the normal drawing layer; all four dimensions/coordinates are multiples of 8 |
+
+The three GSU canvas functions return false if the GSU is busy or arguments are invalid. The color is a nibble 0–15 (0 erases pixels); the destination palette row is chosen by `gsu_present`. Clear once, draw as many overlapping triangles as you need, then present just the changed rectangle. These helpers own the first 24 KiB of GSU RAM for the canvas and use code at $8000 and above. Do not mix them with a running raw GSU program. Each triangle has a bounded, synchronous wait for native STOP. The CPU prepares scanline endpoints and copies native tiles to video RAM; fixed-point rotation is on the CPU. No 60 FPS throughput is claimed.
+
+```lua
+function init()
+  local angle = pi / 8
+  local x = 24 + flr(rotate_x(18, 0, angle))
+  local y = 24 + flr(rotate_y(18, 0, angle))
+  if not gsu_clear(48, 48) then fail("GSU BUSY") end
+  if not gsu_triangle(24, 24, x, y, 4, 4, 9) then fail("GSU TRIANGLE") end
+  if not gsu_present(104, 80, 48, 48) then fail("GSU PRESENT") end
+end
+```
+
+### Interrupt hooks
+
+Define optional no-argument functions `irq2()` and `irq3()`. The library counts the
+native interrupt events and invokes these hooks in the game loop before `update()`
+if the count changed. It acknowledges GSU STOP automatically. Hooks can use ordinary
+Lua functions, including drawing; multiple events in one frame may be coalesced.
+`irq_count(level)` returns the wrapping 16-bit count for levels 2 and 3. Other
+levels return zero. Level 2 is reserved for a future cartridge expansion device;
+there is currently no hardware source for it.
+
+```lua
+function irq3()
+  print("GSU IRQ: " .. irq_count(3), 8, 8, 7, 1, 0)
+end
+```
+
+For C or low-level native code, `irq_native(level, address)` installs a synchronous
+callback (0 removes it); use an even 68000 routine address, not a Lua function value.
+Prefer the deferred hooks in Lua. The native callback is executed by the ISR with all
+registers preserved by the trampoline, and must return normally with RTS, be short,
+and avoid the non-reentrant SDK. A cartridge callback must acknowledge its own
+interrupt source. GSU IRQ acknowledgement is already handled by the trampoline.
+Video interrupts 4 and 6 remain reserved for the library.
