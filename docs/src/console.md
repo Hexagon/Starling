@@ -6,7 +6,7 @@ nav_order: 2
 
 # Starling-16
 
-**Status**: ✅ Functional
+**Status**: Dream Machine revision (emulator preview)
 
 A 16-bit console that never existed, made up for Hemulator from real chips of its time. There are [games](games/index.md) to download, and you can make your own.
 
@@ -20,12 +20,15 @@ Download one from the [games page](games/index.md) and open it in Hemulator with
 
 ## The Console
 
-- 68000 processor at 10.74 MHz with 256 KB of RAM
+- 68000 processor at 14.32 MHz with 512 KiB of RAM
 - 256x224 pixels, 512 colors, 60 frames per second
 - Two video chips of the PC Engine family, with 64 sprites each
-- Six voices
-- Two pads with the same buttons as that of the SNES
+- GSU-1 at 21.48 MHz with 64 KiB private RAM
+- Six PSG voices plus eight sampled S-DSP voices, SPC700 with 64 KiB audio RAM
+- Four pads with the same buttons as that of the SNES, plus optional relative mouse
 - Saves on the cartridge
+
+![Dream Machine architecture](/img/dream-architecture.svg)
 
 ## Your Own Games
 
@@ -36,5 +39,6 @@ Download one from the [games page](games/index.md) and open it in Hemulator with
 ## Known Limitations
 
 - Nobody has built the console yet, so games have only run in Hemulator
-- The project for games in C has not been tried with a compiler yet
+- The C kit requires a 68000 cross compiler; the hardware has not been tested on physical chips
+- Cartridge expansion is reserved; no expansion chip is implemented yet
 - Games for the Starling-16 of version 0.0.51 and earlier may need changes, since the language is stricter now

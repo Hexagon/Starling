@@ -317,22 +317,22 @@ end
 
 function move_pip()
   local faster, top = 0.35, 2.6
-  if btn("left") then
+  if btn("left", 0) then
     p.vx = max(p.vx - faster, -top)
     p.turned = true
-  elseif btn("right") then
+  elseif btn("right", 0) then
     p.vx = min(p.vx + faster, top)
     p.turned = false
   else
     p.vx *= 0.75
     if abs(p.vx) < 0.1 then p.vx = 0 end
   end
-  if (btnp("a") or btnp("b")) and p.ground then
+  if (btnp("a", 0) or btnp("b", 0)) and p.ground then
     p.vy = -6.6
     sfx("jump", 2)
   end
   -- Letting go of the button early makes a short jump.
-  if p.vy < -2.5 and not btn("a") and not btn("b") then p.vy = -2.5 end
+  if p.vy < -2.5 and not btn("a", 0) and not btn("b", 0) then p.vy = -2.5 end
   p.vy = min(p.vy + 0.32, 7)
 
   -- Sideways
@@ -424,7 +424,7 @@ function update()
       respawn()
       state = "play"
     end
-  elseif btnp("start") or btnp("a") then
+  elseif btnp("start", 0) or btnp("a", 0) then
     sfx("powerup", 3)
     play_tune()
     if state == "title" then

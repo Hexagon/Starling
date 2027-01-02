@@ -175,7 +175,7 @@ end
 - `@image` has lines of dots, all of the same width: a multiple of 8, up to 256. There can be up to 224 lines.
 - In the lines 1, 9, 17 and so on, there can be a space and a letter or number for every 8 dots: the row of colors, from `0` to `f`, of that block of 8 x 8 dots.
 - An image takes the place of what was there, also where its dots are `.`. One for the whole screen takes several frames, so draw it in `init`.
-- A game in Lua has 192 KB for its program, pictures and images together. An image for the whole screen has 29 KB.
+- A cartridge has up to 4 MiB ROM including the library, program, pictures and images. An image for the whole screen has 29 KB.
 
 ## Maps
 
@@ -330,13 +330,13 @@ A layer has 256 to 512 dots in a line, in steps of 32, and up to 64 lines. It go
 - `btn(button, [player])` is true while the button is held.
 - `btnp(button, [player])` is true in the frame when it is pressed.
 
-The buttons are `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"start"` and `"select"`. `player` is 1 or 2.
+The buttons are `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"start"` and `"select"`. `player` is 1–4 (default 1), or 0 to accept any controller.
 
 `hit(x1, y1, width1, height1, x2, y2, width2, height2)` is true if two boxes touch.
 
 ## Sound
 
-There are six voices, from 0 to 5.
+There are six PSG voices, from 0 to 5. The separate SPC700/S-DSP provides eight sampled voices.
 
 | Function | What it does |
 | --- | --- |
@@ -455,3 +455,25 @@ What helps:
 | The memory is full | Too much is kept in tables. Use `remove` for what is gone |
 
 `fail(text)` stops the game with a message of your own, which helps to find mistakes.
+
+
+## Dream Machine
+
+The [hardware map](starling-16-machine.md) describes the native registers. The [Dream Lab](../games/index.md) demonstrates real GSU instructions, sample playback and optional mouse.
+
+| Function | Meaning |
+| --- | --- |
+| `chip(mask)` | Checks Dream revision and capabilities: 1 GSU, 2 SPC, 4 four pads, 8 mouse |
+| `mouse_enable([yes])` | Opt into relative mouse input (default true) |
+| `mouse(axis)` | 0 horizontal, 1 vertical, 2 button mask (1 left, 2 right) |
+| `gsu_read(reg)`, `gsu_write(reg, value)` | Byte access at GSU register offset |
+| `gsu_ram_read(offset)`, `gsu_ram_write(offset, value)` | Private GSU RAM; inaccessible while owned by GSU |
+| `gsu_tile(offset, x, y, [row])` | Copy one native 4bpp tile to an aligned drawing cell, only when GO is clear |
+| `apu_read(port)`, `apu_write(port, value)` | SPC ports 0–3 |
+| `apu_init()` | Upload original command driver using the real IPL; returns success |
+| `apu_dsp(reg, value)` | Write a DSP register via driver |
+| `apu_ram(address, value)` | Write an SPC RAM byte via driver |
+| `sample(voice, source, pitch, [volume])` | Trigger a BRR sample (voices 0–7, directory at $0400, pitch $1000 nominal, volume 0–127) |
+| `sample_stop(voice)` | Key off the chosen sample voice |
+
+Use either the supplied APU driver or your own SPC program. The PSG functions are unchanged.

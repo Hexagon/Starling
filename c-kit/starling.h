@@ -105,5 +105,20 @@ int frame(void);
 fixed time(void);
 void fail(const char *text);
 void play(int game);
+int chip(int mask);
+void mouse_enable(int yes);
+int mouse(int axis);
+int gsu_read(int reg);
+void gsu_write(int reg, int value);
+int gsu_ram_read(int offset);
+void gsu_ram_write(int offset, int value);
+void gsu_tile(int offset, int x, int y, int row);
+int apu_read(int port);
+void apu_write(int port, int value);
+int apu_init(void);
+int apu_dsp(int reg, int value);
+int apu_ram(int address, int value);
+void sample(int voice, int source, int pitch, int volume);
+void sample_stop(int voice);
 
 #endif

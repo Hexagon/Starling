@@ -1,0 +1,92 @@
+-- title: Dream Lab
+-- A native GSU raster and SPC700 sample playground.
+local pc = 0x8000
+local ready, audio, mouse_on = false, false, false
+local x, y = 112, 80
+local old_x, old_y = -8, -8
+local playing_note = false
+
+function emit(byte)
+  gsu_ram_write(pc, byte)
+  pc += 1
+end
+
+function span(y, x, count, color)
+  emit(0xA0) emit(color) emit(0x4E) -- IBT R0, color; COLOR
+  emit(0xA1) emit(x)               -- IBT R1, x
+  emit(0xA2) emit(y)               -- IBT R2, y
+  for i = 1, count do emit(0x4C) end -- PLOT (increments R1)
+end
+
+function init()
+  cls(0)
+  print("DREAM LAB", 56, 8, 7, 2)
+  if not chip(15) then fail("DREAM MACHINE REQUIRED") end
+  print("GSU-1 + SPC700/S-DSP", 48, 40, 6)
+  print("ARROWS: MOVE  A: SAMPLE", 32, 176, 7)
+  print("X: TOGGLE MOUSE", 64, 192, 7)
+  pal(9, 0xFFDC88)
+  pal(10, 0x46CFCE)
+  pal(11, 0x356EBB)
+  -- Three faces of a small isometric cube, plotted by the GSU itself.
+  for row = 0, 7 do span(row, 15 - row * 2, 2 + row * 4, 9) end
+  for row = 8, 15 do span(row, 0, 32, 9) end
+  for row = 16, 23 do
+    span(row, 0, 16, 10)
+    span(row, 16, 16, 11)
+  end
+  for row = 24, 31 do
+    span(row, (row - 24) * 2, 16 - (row - 24) * 2, 10)
+    span(row, 16, 16 - (row - 24) * 2, 11)
+  end
+  emit(0x3D) emit(0x4C) -- ALT1 RPIX: flush pixels
+  emit(0) emit(1)       -- STOP; NOP
+  gsu_write(0x34, 0x70) -- private RAM program bank
+  gsu_write(0x37, 0x80) -- mask STOP interrupt; poll GO
+  gsu_write(0x38, 0)    -- screen base
+  gsu_write(0x39, 1)    -- fast clock
+  gsu_write(0x3A, 0x19) -- RAM enabled, 4bpp, 128-pixel height
+  gsu_write(0x1E, 0)
+  gsu_write(0x1F, 0x80)
+  audio = apu_init()
+  if not audio then fail("APU INIT") end
+  -- Original, tiny looping BRR waveform in SPC RAM.
+  apu_ram(0x400, 0) apu_ram(0x401, 5)
+  apu_ram(0x402, 0) apu_ram(0x403, 5)
+  apu_ram(0x500, 0xC3)
+  for i = 1, 4 do apu_ram(0x500 + i, 0x77) end
+  for i = 5, 8 do apu_ram(0x500 + i, 0x99) end
+end
+
+function update()
+  if not ready then
+    if gsu_read(0x30) // 32 % 2 == 1 then return end
+    ready = true
+  end
+  if btnp("x", 0) then
+    mouse_on = not mouse_on
+    mouse_enable(mouse_on)
+  end
+  if btn("left", 0) then x -= 8 end
+  if btn("right", 0) then x += 8 end
+  if btn("up", 0) then y -= 8 end
+  if btn("down", 0) then y += 8 end
+  if mouse_on then x += mouse(0) y += mouse(1) end
+  x = mid(0, x, 224)
+  y = mid(56, y, 136)
+  local note = btn("a", 0) or (mouse_on and mouse(2) % 2 == 1)
+  if note and not playing_note then sample(0, 0, 0x1000, 80) end
+  if not note and playing_note then sample_stop(0) end
+  playing_note = note
+end
+
+function draw()
+  if not ready then return end
+  local tx, ty = x // 8 * 8, y // 8 * 8
+  if tx == old_x and ty == old_y then return end
+  if old_x >= 0 then rectfill(old_x, old_y, 32, 32, 0) end
+  for col = 0, 3 do
+    for row = 0, 3 do gsu_tile((col * 16 + row) * 32, tx + col * 8, ty + row * 8) end
+  end
+  old_x, old_y = tx, ty
+end

@@ -54,10 +54,17 @@ aa1111aa
 
 Start with [your first game](guides/starling-16-first-game.md), or copy the [template](https://github.com/Oliodh/Starling/blob/main/template/game.s16).
 
+## The Dream Machine
+
+![Dream Machine architecture: CPU, memory, graphics, audio and input connected by the system bus](/img/dream-architecture.svg)
+
+The [Dream Machine revision](guides/starling-16-machine.md) realizes the community [proposal](https://github.com/Oliodh/Starling/issues/1#issuecomment-8232445053). Try the native chips in [Dream Lab](games/index.md).
+
 ## The Console in Short
 
-- 68000 processor at 10.74 MHz with 256 KB of RAM
+- 68000 processor at 14.32 MHz with 512 KiB of RAM
 - 256 x 224 dots and 512 colors, 60 frames a second
 - 128 sprites, a map that scrolls, and drawings with depth
-- Six voices
+- Six programmable PSG voices and eight sampled S-DSP voices
+- GSU-1 graphics accelerator with 64 KiB of private RAM, four controllers and optional mouse
 - Games in Lua or C

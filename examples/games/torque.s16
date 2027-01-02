@@ -540,26 +540,26 @@ end
 function drive()
   local w, other = w1, w2
   if b.to < 0 then w, other = w2, w1 end
-  if btn("b") or btn("down") then
+  if btn("b", 0) or btn("down", 0) then
     -- What turns in the wheels goes to the bike.
     b.va += (w1.spin + w2.spin) * 0.002
     w1.spin, w2.spin = w1.spin * 0.25, w2.spin * 0.25
-  elseif btn("a") or btn("up") then
+  elseif btn("a", 0) or btn("up", 0) then
     if w.spin * b.to < TOP_SPEED then
       w.spin += GAS * b.to
       if w.ground then w.spin += GAS * 6 * b.to end
       b.va -= 0.0003 * b.to
     end
   end
-  if btn("left") then
+  if btn("left", 0) then
     b.va -= LEAN
-  elseif btn("right") then
+  elseif btn("right", 0) then
     b.va += LEAN
   else
     b.va *= 0.96
   end
   b.va = mid(-0.065, b.va, 0.065)
-  if btnp("x") or btnp("y") then
+  if btnp("x", 0) or btnp("y", 0) then
     b.to = -b.to
     sfx("select", 5)
   end
@@ -672,7 +672,7 @@ function ride_on()
     local rim = abs(w1.spin)
     if b.to < 0 then rim = abs(w2.spin) end
     local loud = 0.16
-    if btn("a") or btn("up") then loud = 0.3 end
+    if btn("a", 0) or btn("up", 0) then loud = 0.3 end
     tone(3, 45 + flr(rim * 44), 9, "engine", loud)
   end
   if hits > 0 then
@@ -684,22 +684,22 @@ end
 function update()
   if flip_wait > 0 then flip_wait -= 1 end
   if state == "title" then
-    if btnp("right") or btnp("left") then
-      if btnp("right") then level = level % LEVELS + 1 else level = (level + 1) % LEVELS + 1 end
+    if btnp("right", 0) or btnp("left", 0) then
+      if btnp("right", 0) then level = level % LEVELS + 1 else level = (level + 1) % LEVELS + 1 end
       sfx("blip", 5)
       show_choice()
-    elseif btnp("a") or btnp("start") then
+    elseif btnp("a", 0) or btnp("start", 0) then
       sfx("select", 5)
       start_level()
     end
     return
   end
-  if btnp("select") then
+  if btnp("select", 0) then
     stop()
     show_title()
     return
   end
-  if btnp("start") then
+  if btnp("start", 0) then
     begin_ride()
     return
   end
@@ -719,9 +719,9 @@ function update()
     roll(w2)
     w1.turn += w1.spin
     w2.turn += w2.spin
-    if wait == 0 or (wait < 60 and btnp("a")) then begin_ride() end
+    if wait == 0 or (wait < 60 and btnp("a", 0)) then begin_ride() end
   elseif state == "won" then
-    if btnp("a") then
+    if btnp("a", 0) then
       if level < LEVELS then
         level += 1
         start_level()
